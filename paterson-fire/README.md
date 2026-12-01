@@ -12,6 +12,25 @@ kept out, and no form sends anything.
 
 Each design is self-contained, with its own `data/site.js`. A change to the content goes in both.
 
+## The chief's and the mayor's pages
+
+- **Chief Alejandro "Alex" Alicea** (`chiefPage` in the data, id `chief`): a dark page of his own, from the
+  Paterson Firefighters Association's story of his swearing-in (patersonfmba.org, November 2023): the 12th
+  career chief, the first of Hispanic descent, born and educated in Paterson, a National Guard veteran, his
+  career from the ambulances in 1995 to chief, and four photos from the swearing-in. **The portrait and the
+  photos load from the Association's site (static.wixstatic.com), and nobody here has seen them: look at
+  each, and swap any that is not right.** The portrait is the story's featured photo. His own message to
+  the city is a placeholder.
+- **Mayor André Sayegh** (`mayor`, id `mayor`): from the city's page for the mayor and news reports of
+  his elections (mayor since July 1, 2018; third term won May 12, 2026, the first Paterson mayor to win
+  three in a row; the city's first Arab-American mayor). **No portrait yet: his initials stand in.** Send
+  his official portrait and it goes in `mayor.portrait`. One photo: with Firefighter Ashley Sanchez, 2025.
+- Design 2: two cards on the home page (`leaders`) lead to them; both are behind the People door, the
+  chief first. Design 1: the chief's page follows the "What do you need" finder, the mayor's follows the
+  deputies, and "Chief" is in the menu. The deputies' section no longer repeats the chief.
+- Code (both designs): any data block with `profile: true` becomes such a page (`profile()` in
+  `js/site.js`); `leaders()` draws the cards.
+
 ## Where the content comes from
 
 Paterson Fire History (patersonfirehistory.com), read December 1, 2026. It is kept by retired

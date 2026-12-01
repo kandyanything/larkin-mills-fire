@@ -285,7 +285,7 @@
   function officers() {
     var o = S.officers;
     return '<section class="band band--concrete" id="officers" aria-labelledby="off-h"><div class="wrap"><div class="head"><h2 id="off-h">' + esc(o.title) + '</h2><p class="lede">' + esc(o.text) + '</p></div>' +
-      chief(o.chief) +
+      (S.chiefPage ? '' : chief(o.chief)) +
       (o.line.length ? '<ul class="people">' + o.line.map(person).join('') + '</ul>' : '') +
       (o.captains && o.captains.length ? '<h3 class="people-sub">' + esc(o.captainsTitle || 'Station captains') + '</h3><ul class="captains">' + o.captains.map(function (c) { return '<li><span>' + esc(c.station) + '</span><strong>' + esc(c.name) + '</strong></li>'; }).join('') + '</ul>' : '') +
       (o.dept && o.dept.length ? '<h3 class="people-sub">' + esc(o.deptTitle || 'Department officers') + '</h3><ul class="people people--admin">' + o.dept.map(person).join('') + '</ul>' : '') +
@@ -355,6 +355,41 @@
       }).join('') + '</div>' +
       (c.why ? '<div class="camp-why"><h3>' + esc(c.whyTitle) + '</h3><div class="camp-why-cols">' + c.why.map(function (g) { return '<div><h4>' + esc(g.title) + '</h4><ul>' + g.items.map(function (x) { return '<li>' + I('check') + '<span>' + esc(x) + '</span></li>'; }).join('') + '</ul></div>'; }).join('') + '</div></div>' : '') +
       '<div class="camp-foot">' + (c.cta ? '<a class="btn" href="' + esc(c.cta.href) + '">' + esc(c.cta.label) + '</a>' : '') + '<div>' + (c.notes || []).map(function (n) { return '<p>' + esc(n) + '</p>'; }).join('') + '</div></div></div></section>';
+  }
+  /* A page for one person (S.chiefPage, S.mayor: any data block with `profile: true`): a portrait (or their
+     initials until a photo comes), the facts that matter, a career ladder, more facts and photos. */
+  function inits(name) {
+    var parts = String(name).replace(/["“”][^"“”]*["“”]/g, ' ').replace(/\b(Jr|Sr|II|III)\.?$/i, '').trim().split(/\s+/);
+    return ((parts[0] || '').charAt(0) + (parts.length > 1 ? parts[parts.length - 1].charAt(0) : '')).toUpperCase();
+  }
+  function profilePic(x, cls) {
+    return x.portrait ? '<img src="' + esc(x.portrait) + '" alt="' + esc(x.portraitAlt || (x.kicker + ' ' + x.name)) + '"' + (cls === 'lead' ? '' : ' loading="lazy"') + '>'
+      : '<div class="profile-mono" aria-hidden="true"><span>' + esc(inits(x.name)) + '</span></div>';
+  }
+  function profile(x, k) {
+    var id = x.id || k;
+    return '<section class="band profile profile--' + esc(id) + '" id="' + esc(id) + '" aria-labelledby="' + esc(id) + '-h"><div class="wrap">' +
+      '<div class="profile-top"><figure class="profile-pic' + (x.portrait ? '' : ' profile-pic--mono') + '">' + profilePic(x, 'lead') + (x.portraitCaption ? '<figcaption>' + esc(x.portraitCaption) + '</figcaption>' : '') + '</figure>' +
+      '<div class="profile-copy"><p class="profile-kicker">' + esc(x.kicker) + '</p><h2 id="' + esc(id) + '-h">' + esc(x.name) + '</h2>' +
+      (x.title ? '<p class="profile-title">' + esc(x.title) + '</p>' : '') + (x.lead ? '<p class="profile-lead">' + esc(x.lead) + '</p>' : '') +
+      (x.badges && x.badges.length ? '<ul class="profile-badges">' + x.badges.map(function (b) { return '<li>' + esc(b) + '</li>'; }).join('') + '</ul>' : '') +
+      (x.note ? '<p class="profile-note">' + esc(x.note) + '</p>' : '') +
+      (x.placeholder ? '<p class="placeholder-note">' + esc(x.placeholder) + '</p>' : '') + '</div></div>' +
+      (x.ladder && x.ladder.length ? '<h3 class="profile-sub">' + esc(x.ladderTitle || 'Career') + '</h3><ol class="profile-ladder" style="--n:' + x.ladder.length + '">' +
+        x.ladder.map(function (s, i) { return '<li style="--i:' + i + '"><b>' + esc(s.year) + '</b><strong>' + esc(s.title) + '</strong>' + (s.text ? '<span>' + esc(s.text) + '</span>' : '') + '</li>'; }).join('') + '</ol>' : '') +
+      (x.facts && x.facts.length ? '<dl class="profile-facts">' + x.facts.map(function (f) { return '<div><dt>' + esc(f[0]) + '</dt><dd>' + esc(f[1]) + '</dd></div>'; }).join('') + '</dl>' : '') +
+      (x.photos && x.photos.length ? (x.photosTitle ? '<h3 class="profile-sub">' + esc(x.photosTitle) + '</h3>' : '') + '<ul class="profile-photos">' + x.photos.map(function (g) {
+        return '<li><figure><img src="' + esc(g.src) + '" alt="' + esc(g.alt || '') + '" loading="lazy">' + (g.caption ? '<figcaption>' + esc(g.caption) + '</figcaption>' : '') + '</figure></li>'; }).join('') + '</ul>' : '') +
+      (x.credit ? '<p class="profile-credit">' + esc(x.credit) + '</p>' : '') + '</div></section>';
+  }
+  /* Two cards that lead to the profiles (S.leaders), for the home page. */
+  function leaders() {
+    var L = S.leaders; if (!L) return '';
+    return '<section class="band leaders" id="leaders" aria-labelledby="leaders-h"><div class="wrap"><h2 class="leaders-h" id="leaders-h">' + esc(L.title) + '</h2><div class="leaders-grid">' +
+      L.items.map(function (it) {
+        var x = S[it.ref]; if (!x) return '';
+        return '<a class="leader-card" href="#' + esc(x.id || it.ref) + '"><span class="leader-pic' + (x.portrait ? '' : ' leader-pic--mono') + '">' + profilePic(x) + '</span><span class="leader-copy"><span class="leader-kicker">' + esc(x.kicker) + '</span><strong>' + esc(x.name) + '</strong><span class="leader-line">' + esc(it.line) + '</span><span class="leader-go">' + esc(it.link) + ' <span aria-hidden="true">&rarr;</span></span></span></a>';
+      }).join('') + '</div></div></section>';
   }
   /* A big photo with a short dedication beside or over it (S.tribute). */
   function tribute() {
@@ -485,7 +520,7 @@
     S = resolve(RAW);
     theme();
     var SECT = {
-      hero: hero, tribute: tribute, buildatruck: campaign, partnerBanner: partnerBanner, tasks: tasks, stations: stations, calls: calls, join: join, apparatus: apparatus, officers: officers, roll: roll,
+      hero: hero, tribute: tribute, buildatruck: campaign, partnerBanner: partnerBanner, tasks: tasks, stations: stations, calls: calls, join: join, apparatus: apparatus, officers: officers, leaders: leaders, roll: roll,
       safety: safety, events: events, support: support, partners: partners, gallery: gallery, history: history, contact: contact,
       feed: function () { return P.feed(S); }, year: function () { return P.year(S); }, neighbors: function () { return P.neighbors(S); },
       lake: function () { return P.lake(S, sparks('dusk')); }, santa: function () { return P.santa(S, sparks('dusk')); },
@@ -493,7 +528,7 @@
     };
     /* The order of the page: from the data when it says, else the template's own order. */
     var ORDER = S.sections || ['hero', 'partnerBanner', 'tasks', 'feed', 'stations', 'calls', 'year', 'join', 'juniors', 'neighbors', 'apparatus', 'officers', 'roll', 'safety', 'lake', 'events', 'santa', 'support', 'partners', 'gallery', 'history', 'contact'];
-    app.innerHTML = header() + '<main id="main">' + ORDER.map(function (k) { return SECT[k] ? SECT[k]() : (S[k] && S[k].facts ? feature(S[k], k) : ''); }).join('') + '</main>' + footer() + mobileBar() + membersDialog() + P.dialogs(S);
+    app.innerHTML = header() + '<main id="main">' + ORDER.map(function (k) { return SECT[k] ? SECT[k]() : (S[k] && S[k].profile ? profile(S[k], k) : (S[k] && S[k].facts ? feature(S[k], k) : '')); }).join('') + '</main>' + footer() + mobileBar() + membersDialog() + P.dialogs(S);
     jsonLd();
     setTimeout(function () { app.querySelectorAll('.hero-img[data-src]').forEach(function (im) { im.src = im.getAttribute('data-src'); im.removeAttribute('data-src'); }); }, 1500);
     conceptMarks();

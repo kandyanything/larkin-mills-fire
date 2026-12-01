@@ -75,7 +75,9 @@ window.SITE = {
     badgeNote: "Not the official site of the Paterson Fire Department.",
     sample: {
       calls: "45,223 calls is the department's 2014 total, the latest published. The breakdown by type is a placeholder. The big fires are real, from Paterson Fire History's incident pages.",
-      officers: "The chief and the deputy chiefs named in news reports and on Paterson Fire History. The department's full command staff, their photos and the chief's own words go here.",
+      officers: "The deputy chiefs named in news reports and on Paterson Fire History. The department's full command staff and their photos go here.",
+      chief: "His career and the photos come from the Paterson Firefighters Association. His own message to the city goes here.",
+      mayor: "From the city's page for the mayor and news reports. His portrait and his own words go here.",
       join: "New Jersey cities like Paterson hire firefighters through the Civil Service Commission. The steps and answers are a typical outline, to be confirmed with the department.",
       photos: "Every photo loads from Paterson Fire History and belongs to the photographer credited. The department would use its own, or ask first.",
       safety: "General fire safety advice. The department can put its own here.",
@@ -130,7 +132,7 @@ window.SITE = {
       { at: "help", title: "Residents find what they need", text: "Type a word and the right answer comes up: smoke alarms, inspections, the fire code, jobs." },
       { at: "stations", title: "Every neighborhood's firehouse", text: "All seven firehouses with their companies and addresses, from Hillcrest to Lakeview." },
       { at: "join", title: "It recruits", text: "A visitor types a last name and sees it on the coat, then learns how Paterson hires through Civil Service.", action: "apply", actionLabel: "Open the interest form" },
-      { at: "officers", title: "The people who lead", text: "Chief Alejandro Alicea and his deputy chiefs, in place of a page of names." },
+      { at: "chief", title: "The chief's own page", text: "Chief Alejandro Alicea, from the department's ambulances in 1995 to the chief's office, with photos from his swearing-in." },
       { at: "history", title: "History, told properly", text: "From Passaic Engine Company No. 1 in 1815 to the Great Fire of 1902 and the twelve chiefs since." },
       { at: "remember", title: "The 37", text: "Every firefighter who made the Supreme Sacrifice, with the monument at headquarters." },
       { at: "safety", title: "Fewer fires", text: "Fire safety at home, the fire code and the Fire Prevention Bureau, written for residents and landlords." },
@@ -170,7 +172,7 @@ window.SITE = {
     doors: [
       { bay: "firehouses", label: "Firehouses", lintel: "inside", href: "#stations", photo: PFH + "2023-photo-of-mcbride-fh-with-companies-1_orig.jpg", line: "Seven firehouses: find yours.", box: [35.35, 55.37, 6.94, 15.41] },
       { bay: "companies", label: "Companies", lintel: "inside", href: "#apparatus", photo: PFH + "published/2025-e1-ferrara-pumper-at-scene.jpg", line: "The engines, ladders, rescue, special operations and EMS.", box: [44.02, 55.37, 6.94, 15.41] },
-      { bay: "people", label: "People", lintel: "inside", href: "#officers", photo: PFH + "published/2025-e1-and-l1-bays-from-rear.jpg", line: "Chief Alicea, his deputies and the firefighters.", box: [52.75, 55.37, 6.94, 15.41] },
+      { bay: "people", label: "People", lintel: "inside", href: "#chief", photo: PFH + "published/2025-e1-and-l1-bays-from-rear.jpg", line: "Chief Alicea, his deputies and the firefighters.", box: [52.75, 55.37, 6.94, 15.41] },
       { bay: "history", label: "History", lintel: "inside", href: "#history", photo: PFH + "1902-city-hall-colorized.jpg", line: "Since 1815: the volunteers, the Great Fire of 1902 and twelve chiefs.", box: [61.42, 55.37, 6.94, 15.41] },
       { bay: "remember", label: "Remember", lintel: "inside", href: "#remember", photo: PFH + "monument-with-prince-added_orig.jpg", line: "The 37 who made the Supreme Sacrifice.", box: [70.1, 55.37, 6.94, 15.41] },
       { bay: "safety", label: "Safety", lintel: "inside", href: "#safety", photo: PFH + "published/2024-december-fire-prevention-truck-at-hdqts.jpg?1733926553", line: "Fire safety at home, the fire code and inspections.", box: [78.65, 55.37, 6.94, 15.41] },
@@ -181,10 +183,10 @@ window.SITE = {
   /* Which sections sit behind which door. Names are the section builders in js/site.js; a name
      that matches a data block with `facts` (special, ems, prevention, community) becomes a panel. */
   bays: {
-    home: ["hero", "partnerBanner", "tasks", "calls", "contact"],
+    home: ["hero", "leaders", "partnerBanner", "tasks", "calls", "contact"],
     firehouses: ["stations"],
     companies: ["apparatus", "special", "ems"],
-    people: ["officers", "year", "gallery"],
+    people: ["chiefPage", "officers", "mayor", "year", "gallery"],
     history: ["history"],
     remember: ["tribute", "roll"],
     safety: ["safety", "prevention", "community", "partners"],
@@ -352,15 +354,91 @@ window.SITE = {
     cta: { label: "Ask about EMS", topic: "General question" }
   },
 
+  /* Chief Alejandro Alicea's own page, from the Paterson Firefighters Association's story of his swearing-in
+     (patersonfmba.org, November 2023). The photos load from the Association's site; nobody here has seen them,
+     so look at each before showing the site. */
+  chiefPage: {
+    profile: true,
+    id: "chief",
+    kicker: "Chief of Department",
+    name: "Alejandro \u201cAlex\u201d Alicea",
+    title: "Paterson's 12th career Chief of Department, sworn in November 29, 2023",
+    lead: "Born and educated in Paterson, he joined the department on its ambulances in 1995 and rose through every rank to lead it: the first chief of Hispanic descent in its history.",
+    portrait: "https://static.wixstatic.com/media/3bccfc_f0dcb9c92d26444aa78fe561769a550c~mv2.jpg/v1/fill/w_700,h_1050,al_c,q_85,enc_auto/3bccfc_f0dcb9c92d26444aa78fe561769a550c~mv2.jpg",
+    portraitAlt: "Chief Alejandro Alicea",
+    badges: ["First chief of Hispanic descent", "Born and educated in Paterson", "National Guard veteran", "With the department since 1995"],
+    note: "The Paterson Firefighters Association calls him \u201ca charismatic leader\u201d: humble and quick with a laugh day to day, focused and determined when the work has to get done.",
+    placeholder: "The chief's own message to the city goes here, in his words.",
+    ladderTitle: "From the ambulance to the chief's office",
+    ladder: [
+      { year: "1995", title: "EMS", text: "Joins as a civilian on the department's ambulances" },
+      { year: "2001", title: "Firefighter", text: "Shortly before September 11" },
+      { year: "2007", title: "Captain", text: "December 6" },
+      { year: "2018", title: "Battalion Chief", text: "June 21" },
+      { year: "2020", title: "Deputy Chief", text: "July 2" },
+      { year: "2023", title: "Assistant Chief", text: "March 28, the department's 26th; Acting Chief from August" },
+      { year: "2023", title: "Chief of Department", text: "Sworn in November 29" }
+    ],
+    photosTitle: "Sworn in, November 2023",
+    photos: [
+      { src: "https://static.wixstatic.com/media/3bccfc_5297a793d6e74edf8bc62237f1167066~mv2.jpg/v1/fill/w_1200,h_800,al_c,q_85,enc_auto/3bccfc_5297a793d6e74edf8bc62237f1167066~mv2.jpg", alt: "Chief Alicea's swearing-in, November 2023", caption: "From the swearing-in, November 2023" },
+      { src: "https://static.wixstatic.com/media/3bccfc_19220035d5b3489790d746c25c65dc54~mv2.jpg/v1/fill/w_1200,h_800,al_c,q_85,enc_auto/3bccfc_19220035d5b3489790d746c25c65dc54~mv2.jpg", alt: "Chief Alicea's swearing-in, November 2023", caption: "From the swearing-in, November 2023" },
+      { src: "https://static.wixstatic.com/media/3bccfc_9914e6fa9c0f497b838d51c76c236e53~mv2.jpg/v1/fill/w_1200,h_800,al_c,q_85,enc_auto/3bccfc_9914e6fa9c0f497b838d51c76c236e53~mv2.jpg", alt: "Chief Alicea's swearing-in, November 2023", caption: "From the swearing-in, November 2023" },
+      { src: "https://static.wixstatic.com/media/3bccfc_a9b36cccc8d8401395b0a1d708c0bf30~mv2.jpg/v1/fill/w_1200,h_800,al_c,q_85,enc_auto/3bccfc_a9b36cccc8d8401395b0a1d708c0bf30~mv2.jpg", alt: "Chief Alicea's swearing-in, November 2023", caption: "From the swearing-in, November 2023" }
+    ],
+    credit: "His career and the photos: the Paterson Firefighters Association (FMBA Locals 2 and 202), November 2023."
+  },
+
+  /* Mayor Andr\u00e9 Sayegh's page, from the city's page for the mayor (patersonnj.gov) and news reports of the
+     2018, 2022 and 2026 elections. No portrait yet: his initials stand in until the city supplies one. */
+  mayor: {
+    profile: true,
+    id: "mayor",
+    kicker: "Mayor of Paterson",
+    name: "Andr\u00e9 Sayegh",
+    title: "Mayor since July 1, 2018, elected to a third term on May 12, 2026",
+    lead: "Born and raised in Paterson, he served on the Board of Education and the City Council before becoming mayor, and is the first Paterson mayor to win three four-year terms in a row.",
+    portrait: "",
+    badges: ["Paterson's first Arab-American mayor", "Born and raised in Paterson", "Third term, 2026", "City Council, 2008 to 2018"],
+    placeholder: "A word from the mayor about the fire department goes here, with his official portrait.",
+    ladderTitle: "In public service",
+    ladder: [
+      { year: "Before 2008", title: "Board of Education", text: "Also chief of staff to State Senator John A. Girgenti and a field representative for Congressman Bill Pascrell" },
+      { year: "2008", title: "City Council", text: "Ten years on the council" },
+      { year: "2018", title: "Mayor", text: "Took office July 1" },
+      { year: "2022", title: "Second term" },
+      { year: "2026", title: "Third term", text: "Won May 12" }
+    ],
+    facts: [
+      ["Education", "A bachelor's degree in history from Seton Hall University, with highest honors, and a master's in public policy and administration from Columbia University"],
+      ["Also", "An adjunct professor at Passaic County Community College"],
+      ["His priorities", "Stable property taxes, public safety, economic development, and the Paterson Great Falls National Historical Park"],
+      ["At home", "Lives in Paterson with his wife, Farhanna, and their three children"]
+    ],
+    photos: [
+      { src: PFH + "published/sanchez-ashley-with-mayor-sayegh-2025.jpg?1761826515", alt: "Mayor Sayegh with Firefighter Ashley Sanchez", caption: "With Firefighter Ashley Sanchez, the first woman on the department's rescue unit, September 2025" }
+    ],
+    credit: "From the City of Paterson's page for the mayor and news reports of his elections."
+  },
+
+  /* The two cards on the home page that lead to those pages. */
+  leaders: {
+    title: "Leadership",
+    items: [
+      { ref: "chiefPage", line: "From the ambulance in 1995 to the chief's office.", link: "Meet the chief" },
+      { ref: "mayor", line: "Mayor since 2018, now in his third term.", link: "Meet the mayor" }
+    ]
+  },
+
   officers: {
     title: "Who leads the department",
-    text: "The Chief of Department and the deputy chiefs who command each tour, under the city's Public Safety Director.",
+    text: "The deputy chiefs who command each tour, under Chief Alicea and the city's Public Safety Director.",
     portraits: "initials",
     chief: {
       rank: "Chief of Department", name: "Alejandro Alicea",
       portrait: "", uniform: "",
       placeholder: "The chief's message to the city goes here, in his own words.",
-      facts: [["Chief of Department", "Since November 29, 2023"], ["A first", "Paterson's first Hispanic American fire chief"], ["Before that", "Assistant Chief from March 2023, the city's first Hispanic assistant chief; Acting Chief from August 1, 2023"], ["Years of service", "30 when he became chief"], ["From", "Grew up in Paterson"]]
+      facts: [["Chief of Department", "Since November 29, 2023, the 12th of the career department"], ["A first", "The department's first chief of Hispanic descent"], ["Before that", "Assistant Chief from March 28, 2023; Acting Chief from August 2023"], ["With the department", "Since 1995"], ["From", "Born and educated in Paterson"]]
     },
     line: [
       { rank: "Deputy Chief", name: "Michael Hall", note: "Sworn in January 16, 2024, Paterson's first African-American deputy chief; a Paterson firefighter since 2001" },

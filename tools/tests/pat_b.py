@@ -13,7 +13,7 @@ with sync_playwright() as p:
     b = p.chromium.launch(executable_path='/usr/bin/google-chrome', args=ARGS); errs = []
     def page(w=1440, h=900, seen=True, **kw):
         ctx = b.new_context(viewport={'width': w, 'height': h}, **kw); pg = ctx.new_page()
-        pg.route('**/*', lambda r: r.abort() if ('patersonfirehistory' in r.request.url or 'weather.gov' in r.request.url) else r.continue_())
+        pg.route('**/*', lambda r: r.abort() if ('patersonfirehistory' in r.request.url or 'wixstatic' in r.request.url or 'weather.gov' in r.request.url) else r.continue_())
         pg.on('pageerror', lambda e: errs.append('PAGEERROR ' + str(e))); pg.on('console', lambda m: errs.append(m.text[:140]) if m.type == 'error' and 'ERR_' not in m.text else None)
         if seen: pg.add_init_script("try{localStorage.setItem('welcome-off:launch','1')}catch(e){}")
         return ctx, pg
@@ -49,8 +49,9 @@ with sync_playwright() as p:
     check('firehouse search: "hillcrest" finds Engine 2', vis == ['Engine 2'], vis)
     go(pg, '#apparatus')
     check('Companies door: five rigs, special operations and EMS', bay(pg) == 'companies' and pg.locator('.sheet').count() == 5 and has(pg, '#special') and has(pg, '#ems'))
-    go(pg, '#officers'); t = pg.inner_text('#officers')
-    check('People: Chief Alicea and the deputy chiefs', bay(pg) == 'people' and 'Alejandro Alicea' in t and 'November 29, 2023' in t and 'Michael Hall' in t and pg.locator('#photos img').count() == 20)
+    go(pg, '#chief'); t = pg.inner_text('#chief')
+    check("People: the chief's own page, his career ladder and four photos", bay(pg) == 'people' and 'Alicea' in t and 'November 29, 2023' in t and pg.locator('#chief .profile-ladder li').count() == 7 and pg.locator('#chief .profile-photos img').count() == 4)
+    check('People: the deputies, the mayor and 20 photos', 'Michael Hall' in pg.inner_text('#officers') and pg.locator('#officers .chief').count() == 0 and 'Sayegh' in pg.inner_text('#mayor') and pg.locator('#mayor .profile-mono').count() == 1 and pg.locator('#photos img').count() == 20)
     go(pg, '#history')
     check('History: 17 entries, 12 chiefs, the Great Fire', bay(pg) == 'history' and pg.locator('#history .timeline li').count() == 17 and pg.locator('.chiefs li').count() == 12 and '459 buildings' in pg.inner_text('#history'))
     go(pg, '#remember'); t = pg.inner_text('.bay:not([hidden])')
@@ -63,6 +64,9 @@ with sync_playwright() as p:
     pg.goto(URL); pg.wait_for_timeout(1200)
     pg.evaluate("document.getElementById('help').scrollIntoView()"); pg.fill('#finder-q', 'landlord'); n = pg.evaluate("Array.from(document.querySelectorAll('.finder-list .task')).filter(l => !l.hidden).map(l => l.querySelector('h3').textContent).join('|')")
     check('finder: "landlord" finds multi-family registration', 'three or more apartments' in n, n)
+    check('home: cards for the chief and the mayor lead to their pages', pg.evaluate("Array.from(document.querySelectorAll('#leaders .leader-card')).map(a => a.getAttribute('href')).join()") == '#chief,#mayor')
+    pg.click('#leaders .leader-card[href="#mayor"]'); pg.wait_for_timeout(800); check('the mayor card opens the People door at his page', bay(pg) == 'people')
+    pg.goto(URL); pg.wait_for_timeout(1200)
     r = pg.evaluate("Array.from(document.querySelectorAll('.runlog tbody tr')).length"); check('calls: six recent big fires, 45,223 calls', r == 6 and '45,223' in pg.inner_text('#calls'))
     tags = pg.evaluate("Array.from(document.querySelectorAll('.sample-tag')).map(t => t.closest('section') && t.closest('section').id).filter(Boolean)")
     check('every placeholder section is tagged', set(tags) >= {'calls', 'officers', 'join', 'photos', 'safety', 'partners', 'contact'}, sorted(set(tags)))
@@ -76,11 +80,11 @@ with sync_playwright() as p:
     for i in range(10):
         seen.append(bay(pg) + ':' + pg.evaluate("(document.querySelector('.tour-focus')||{id:'end'}).id"))
         if has(pg, '[data-tour-next]'): pg.click('[data-tour-next]'); pg.wait_for_timeout(700)
-    check('the tour walks from bay to bay', seen == ['home:top', 'home:help', 'firehouses:stations', 'join:join', 'people:officers', 'history:history', 'remember:remember', 'safety:safety', 'safety:partners', 'safety:end'], seen)
+    check('the tour walks from bay to bay', seen == ['home:top', 'home:help', 'firehouses:stations', 'join:join', 'people:chief', 'history:history', 'remember:remember', 'safety:safety', 'safety:partners', 'safety:end'], seen)
     ctx.close()
 
     ctx, pg = page(); JS = open(__file__.replace('pat_b.py', 'contrast_js.txt')).read(); bad = []
-    for h in ['', '#stations', '#apparatus', '#officers', '#history', '#remember', '#safety', '#join']:
+    for h in ['', '#stations', '#apparatus', '#chief', '#officers', '#history', '#remember', '#safety', '#join']:
         go(pg, h); bad += pg.evaluate(JS)
     check('every piece of text has readable contrast', not bad, bad[:4])
     pg.goto(URL + '?alert'); pg.wait_for_timeout(1500)
