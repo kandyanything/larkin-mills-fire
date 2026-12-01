@@ -424,10 +424,10 @@ window.SITE = {
       facts: [["Chief of Department", "Since November 29, 2023, the 12th of the career department"], ["A first", "The department's first chief of Hispanic descent"], ["Before that", "Assistant Chief from March 28, 2023; Acting Chief from August 2023"], ["With the department", "Since 1995"], ["From", "Born and educated in Paterson"]]
     },
     line: [
-      { rank: "Deputy Chief", name: "Michael Hall", note: "Sworn in January 16, 2024, Paterson's first African-American deputy chief; a Paterson firefighter since 2001" },
-      { rank: "Deputy Chief", name: "Michael Cleenput", note: "Spoke for the department at the five-alarm chemical factory fire, April 2026" },
+      { rank: "Deputy Chief", name: "Michael Hall", photo: "images/people/michael-hall.jpg", note: "Sworn in January 16, 2024, Paterson's first African-American deputy chief; a Paterson firefighter since 2001" },
+      { rank: "Deputy Chief", name: "Michael Cleenput", photo: "images/people/michael-cleenput.jpg", note: "Spoke for the department at the five-alarm chemical factory fire, April 2026" },
       { rank: "Deputy Chief", name: "Jose Molina", photo: "images/people/jose-molina.jpg", note: "At the Market Street fifth alarm, April 2025" },
-      { rank: "Deputy Chief", name: "Jason Macones", note: "Captain of Engine 4 at Northside until 2019" },
+      { rank: "Deputy Chief", name: "Jason Macones", photo: "images/people/jason-macones.jpg", note: "Captain of Engine 4 at Northside until 2019" },
       { rank: "Deputy Chief", name: "Orlando Rodriquez", note: "Named with the chief's deputies in 2025" },
       { rank: "Deputy Chief", name: "AJ Woods", note: "At the Blue Mass with the chief, May 2024" },
       { rank: "Public Safety Director", name: "Jerry Speziale", note: "The city's Public Safety Director" }
