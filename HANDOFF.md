@@ -273,10 +273,11 @@ and `data/site.js`. Code is copied per site, so a fix in one copy does not reach
   icons are made from it.
 - Pages for **Chief Alicea** (dark; career and captioned photos from his entry on Paterson Fire History's
   chiefs page, his 2024 official photo, plus the Paterson FMBA's swearing-in story; photos hotlinked,
-  unseen) and **Mayor Sayegh** (city page and election news; portrait cropped from a small
-  election-night photo the owner sent, `images/people/mayor-sayegh.jpg`, to replace with his official one): any data block with `profile: true` becomes such a page; `leaders` puts cards for them on
+  unseen) and **Mayor Sayegh** (city page and election news; portrait from the owner,
+  `images/people/mayor-sayegh.jpg`); the deputy chiefs and the Public Safety Director have photos from the owner
+  in `images/people/`: any data block with `profile: true` becomes such a page; `leaders` puts cards for them on
   design 2's home page.
-- Waiting on the owner: the mayor's official portrait, the department's own social links, and copies of the
+- Waiting on the owner: the department's own social links, and copies of the
   photos if they should be stored with the site. Confirm the non-emergency number (from a business
   listing).
 - Notes and questions for the department: `paterson-fire/README.md`. Checks: `tools/tests/pat_b.py`

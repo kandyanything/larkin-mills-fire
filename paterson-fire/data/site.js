@@ -77,7 +77,7 @@ window.SITE = {
       calls: "45,223 calls is the department's 2014 total, the latest published. The breakdown by type is a placeholder. The big fires are real, from Paterson Fire History's incident pages.",
       officers: "The deputy chiefs named in news reports and on Paterson Fire History. The department's full command staff and their photos go here.",
       chief: "His career and photos come from Paterson Fire History and the Paterson Firefighters Association. His own message to the city goes here.",
-      mayor: "From the city's page for the mayor and news reports. His own words go here, and his official portrait in place of this photo.",
+      mayor: "From the city's page for the mayor and news reports. His own words go here.",
       join: "New Jersey cities like Paterson hire firefighters through the Civil Service Commission. The steps and answers are a typical outline, to be confirmed with the department.",
       photos: "Every photo loads from Paterson Fire History and belongs to the photographer credited. The department would use its own, or ask first.",
       safety: "General fire safety advice. The department can put its own here.",
@@ -399,8 +399,7 @@ window.SITE = {
   },
 
   /* Mayor Andr\u00e9 Sayegh's page, from the city's page for the mayor (patersonnj.gov) and news reports of the
-     2018, 2022 and 2026 elections. The portrait is cropped from a small election-night photo the owner sent
-     (images/people/mayor-sayegh.jpg); swap in his official city portrait when there is one. */
+     2018, 2022 and 2026 elections. The portrait (images/people/mayor-sayegh.jpg) is the photo of him the owner sent. */
   mayor: {
     profile: true,
     id: "mayor",
@@ -409,7 +408,7 @@ window.SITE = {
     title: "Mayor since July 1, 2018, elected to a third term on May 12, 2026",
     lead: "Born and raised in Paterson, he served on the Board of Education and the City Council before becoming mayor, and is the first Paterson mayor to win three four-year terms in a row.",
     portrait: "images/people/mayor-sayegh.jpg",
-    portraitAlt: "Mayor Andr\u00e9 Sayegh speaking",
+    portraitAlt: "Mayor Andr\u00e9 Sayegh",
     badges: ["Paterson's first Arab-American mayor", "Born and raised in Paterson", "Third term, 2026", "City Council, 2008 to 2018"],
     placeholder: "A word from the mayor about the fire department goes here.",
     ladderTitle: "In public service",
@@ -456,8 +455,8 @@ window.SITE = {
       { rank: "Deputy Chief", name: "Michael Cleenput", photo: "images/people/michael-cleenput.jpg", note: "Spoke for the department at the five-alarm chemical factory fire, April 2026" },
       { rank: "Deputy Chief", name: "Jose Molina", photo: "images/people/jose-molina.jpg", note: "At the Market Street fifth alarm, April 2025" },
       { rank: "Deputy Chief", name: "Jason Macones", photo: "images/people/jason-macones.jpg", note: "Captain of Engine 4 at Northside until 2019" },
-      { rank: "Deputy Chief", name: "Orlando Rodriquez", note: "Named with the chief's deputies in 2025" },
-      { rank: "Deputy Chief", name: "AJ Woods", note: "At the Blue Mass with the chief, May 2024" },
+      { rank: "Deputy Chief", name: "Orlando Rodriquez", photo: "images/people/orlando-rodriquez.jpg", note: "Named with the chief's deputies in 2025" },
+      { rank: "Deputy Chief", name: "AJ Woods", photo: "images/people/aj-woods.jpg", note: "At the Blue Mass with the chief, May 2024" },
       { rank: "Public Safety Director", name: "Jerry Speziale", photo: "images/people/jerry-speziale.jpg", note: "The city's Public Safety Director" }
     ],
     captains: [],
