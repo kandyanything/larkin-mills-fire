@@ -1047,3 +1047,14 @@ dialog.dlg-report { width: min(96vw, 780px); }
 .soc .ic { width: 18px; height: 18px; flex: none; }
 .foot-col a.soc { display: inline-flex; align-items: center; gap: 8px; }
 @media (max-width: 760px) { .strip-social .soc span { display: none; } .strip-social { gap: 16px; } .soc .ic { width: 20px; height: 20px; } }
+
+/* A wide picture (wider than 3:2) in the split hero: the whole picture shows, never cropped, and the words
+   take a narrower column beside it instead of running over it. */
+@media (min-width: 901px) {
+  .hero--split.hero--wide { grid-template-columns: minmax(0, 69%) minmax(0, 1fr); }
+  .hero--wide .hero-pic { align-self: center; height: auto; }
+  .hero--wide .hero-pic img { width: 100%; height: auto; max-height: 100%; -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); }
+  .hero--split.hero--wide .hero-copy { margin-left: clamp(8px, 1.6vw, 28px); padding-right: var(--gutter); }
+  .hero--split.hero--wide h1 { max-width: 11ch; font-size: clamp(2rem, min(3.1vw, 6.2vh), 3.5rem); }
+  .hero--split.hero--wide .hero-copy p { font-size: clamp(1rem, 1.1vw, 1.15rem); }
+}

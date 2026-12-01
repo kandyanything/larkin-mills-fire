@@ -4,10 +4,11 @@ A pitch for the Paterson Fire Department (Paterson, NJ), a career city departmen
 with the same content. Neither is the department's site: every page says so, search engines are
 kept out, and no form sends anything.
 
-- **Design 2, the firehouse** (this folder): a drawn brick firehouse with six doors: Firehouses,
-  People, History, Remember, Safety and Join. Each opens its own short page.
-- **Design 1, one long page** (`design-1/`): dark navy and gold with drifting sparks, a framed
-  photo of Engine 1 under the headline, and everything on one scrolling page.
+- **Design 2, the firehouse** (this folder): the owner's rendering of Fire Headquarters
+  (`images/firehouse-front-paterson.jpg`, 1672 x 941), with the words beside it. Its seven bay
+  doors open Firehouses, Companies, People, History, Remember, Safety and Join, each a short page.
+- **Design 1, one long page** (`design-1/`): dark navy and gold with drifting sparks, the same
+  rendering beside the headline, and everything on one scrolling page.
 
 Each design is self-contained, with its own `data/site.js`. A change to the content goes in both.
 
@@ -49,7 +50,8 @@ latest published count.
 
 ## Photos
 
-None are stored with the site. All 42 load from Paterson Fire History's own server, with the
+The rendering of headquarters at the top is the only picture stored with the site. The other 42
+photos load from Paterson Fire History's own server, with the
 photographer credited in the caption where the site gives one (Ron Bombaro, Todd Hollritt, Vincent
 Marchese, BTF and others). If one cannot load, a grey stand-in shows. A Claude workspace cannot
 reach that server, so the photos were never seen while building and the checks run with the
@@ -60,9 +62,6 @@ photographers. Copies stored with the site (the owner downloads them and sends t
 stop them breaking if Paterson Fire History moves things.
 
 Wanted from the owner:
-- a rendering of a real Paterson firehouse for the top of both designs (the McBride Avenue
-  headquarters would be the natural one), to replace the drawn firehouse on design 2 and the framed
-  photo on design 1, as for Newark and New Vernon;
 - the department's patch artwork (the emblem is drawn for now; set `emblemImage`);
 - the department's Facebook and Instagram addresses, if it has its own.
 
@@ -83,16 +82,20 @@ Wanted from the owner:
 
 ## Data switches used
 
-`orgWord`, `headerCta`, `mobileCta`, `mobileCall` (no donations), `bays` (design 2), `sections` and
+`front` with `layout: "side"`, the rendering, and a measured `box` and `lintel: "inside"` on each of
+the seven doors (design 2; the door names sit inside the doors, clear of the lights and the
+lettering above), `orgWord`, `headerCta`, `mobileCta`, `mobileCall` (no donations), `bays` (design 2), `sections` and
 `nav` (design 1), `special`, `ems`, `prevention` and `community` (panels from `facts`, `special`
 with three photos), `tribute` (the monument, id `remember`), `roll` (the 37), `officers.portraits:
 "initials"`, `stations.placeholder` and `community.navLabel` (new: the firehouse search hint and the
-footer link's name), `hero.framed` (design 1), `weather` (Paterson).
+footer link's name), `hero.split` with the rendering (design 1), `weather` (Paterson).
 
 Code changes for this build (this folder's `js/` and `design-1/js/` only): the firehouse search
 hint comes from `stations.placeholder` (it said "Ironbound"); the footer's community link uses
 `community.navLabel`; the call bars print numbers with commas; design 1's finder has `id="help"`
-so the tour can stop there; a tribute photo keeps room for its words before it loads (CSS).
+so the tour can stop there; a tribute photo keeps room for its words before it loads (CSS); and a
+picture wider than 3:2 in design 1's split hero gets `hero--wide`, which shows the whole picture
+(never cropped) with the words in a narrower column beside it.
 
-Checks: `tools/tests/pat_b.py` (design 2, 26 checks) and `tools/tests/pat1_b.py` (design 1, 14
+Checks: `tools/tests/pat_b.py` (design 2, 28 checks) and `tools/tests/pat1_b.py` (design 1, 14
 checks), both with the text-contrast check.

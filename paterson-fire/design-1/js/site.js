@@ -94,7 +94,7 @@
       '<div class="hero-copy wrap"><h1 id="hero-h">' + esc(h.title) + '</h1><p>' + esc(h.text) + '</p>' +
       '<div class="hero-cta"><a class="btn btn--gold" href="' + h.primary.href + '">' + esc(h.primary.label) + '</a><a class="btn btn--ghost" href="' + h.secondary.href + '">' + esc(h.secondary.label) + '</a></div></div>' + (motionOn() ? stillButton('hero-pause') : '') + '</section>';
     /* A tall photograph shown whole: the building on one side, the words on the night sky beside it. */
-    if (h.split && h.split.src) return '<section class="hero hero--split" id="top" aria-labelledby="hero-h">' +
+    if (h.split && h.split.src) return '<section class="hero hero--split' + ((h.split.width || 1448) / (h.split.height || 1046) > 1.5 ? ' hero--wide' : '') + '" id="top" aria-labelledby="hero-h">' +
       '<figure class="hero-pic"><img src="' + esc(h.split.src) + '" alt="' + esc(h.split.alt || '') + '" width="' + (h.split.width || 1448) + '" height="' + (h.split.height || 1046) + '"></figure>' + sparks('hero') +
       '<div class="hero-copy"><h1 id="hero-h">' + esc(h.title) + '</h1><p>' + esc(h.text) + '</p>' +
       '<div class="hero-cta"><a class="btn btn--gold" href="' + h.primary.href + '">' + esc(h.primary.label) + '</a><a class="btn btn--ghost" href="' + h.secondary.href + '">' + esc(h.secondary.label) + '</a></div></div>' +

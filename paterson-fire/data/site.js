@@ -21,11 +21,11 @@
    the call breakdown by type, the hiring steps (a typical New Jersey outline),
    the safety advice (general), the partner program and its prices, the
    sketch map. The department's phone number is from a business listing.
-   Photos: none are stored with the site. They load from Paterson Fire
-   History, and each belongs to the photographer credited there; a grey
-   stand-in shows if one cannot load. Ask the department (or the
-   photographers) before the site goes live. The firehouse at the top is
-   drawn; it becomes a picture of a real Paterson firehouse once there is one.
+   Photos: the firehouse at the top is the owner's rendering of Fire
+   Headquarters. Every other photo loads from Paterson Fire History and
+   belongs to the photographer credited there; a grey stand-in shows if one
+   cannot load. Ask the department (or the photographers) before the site
+   goes live.
 
    THIS IS A CAREER (PAID) CITY DEPARTMENT, so the volunteer parts of the
    template are switched off: no donations, no volunteer hours, no members
@@ -155,20 +155,26 @@ window.SITE = {
   /* Site-wide notice under the header. Set active:false to hide it. */
   alert: { active: true, text: "Heating season: keep space heaters three feet from anything that can burn, and plug them straight into the wall.", link: { label: "Fire safety at home", href: "#safety" } },
 
-  /* The front of the firehouse. Drawn for now: with a picture of a real Paterson firehouse, set
-     `photo`, `width`, `height` and a `box` on each door (see the Newark or New Vernon data). */
+  /* The front of the firehouse: the owner's rendering of Fire Headquarters (images/firehouse-front-paterson.jpg,
+     1672 x 941). Each door's `box` is [left, top, width, height] in percent of the picture, measured on
+     this rendering. `lintel: "inside"` puts the door's name inside the top of the door, clear of the
+     lights and the lettering above. */
   front: {
     sign: "{company}",
     est: "Since 1815",
+    layout: "side",
+    photo: "images/firehouse-front-paterson.jpg", width: 1672, height: 941, phoneWidth: 230,
+    photoAlt: "Paterson Fire Department headquarters at twilight, in an artist's rendering: red brick with an arched glass entrance, flags out front, an arched clerestory over the apparatus floor, and seven white bay doors under the words Paterson Fire Department, Fire Headquarters",
     hint: "Point at a door to look inside.",
     hintTouch: "Tap a door to look inside. Swipe to see the whole firehouse.",
     doors: [
-      { bay: "firehouses", label: "Firehouses", href: "#stations", photo: PFH + "2023-photo-of-mcbride-fh-with-companies-1_orig.jpg", line: "Seven firehouses, the companies, rescue and EMS." },
-      { bay: "people", label: "People", href: "#officers", photo: PFH + "published/2025-e1-and-l1-bays-from-rear.jpg", line: "Chief Alicea, his deputies and the firefighters." },
-      { bay: "history", label: "History", href: "#history", photo: PFH + "1902-city-hall-colorized.jpg", line: "Since 1815: the volunteers, the Great Fire of 1902 and twelve chiefs." },
-      { bay: "remember", label: "Remember", href: "#remember", photo: PFH + "monument-with-prince-added_orig.jpg", line: "The 37 who made the Supreme Sacrifice." },
-      { bay: "safety", label: "Safety", href: "#safety", photo: PFH + "published/2024-december-fire-prevention-truck-at-hdqts.jpg?1733926553", line: "Fire safety at home, the fire code and inspections." },
-      { bay: "join", label: "Join", href: "#join", photo: PFH + "published/sanchez-ashley-with-mayor-sayegh-2025.jpg?1761826515", line: "Become a Paterson firefighter." }
+      { bay: "firehouses", label: "Firehouses", lintel: "inside", href: "#stations", photo: PFH + "2023-photo-of-mcbride-fh-with-companies-1_orig.jpg", line: "Seven firehouses: find yours.", box: [35.35, 55.37, 6.94, 15.41] },
+      { bay: "companies", label: "Companies", lintel: "inside", href: "#apparatus", photo: PFH + "published/2025-e1-ferrara-pumper-at-scene.jpg", line: "The engines, ladders, rescue, special operations and EMS.", box: [44.02, 55.37, 6.94, 15.41] },
+      { bay: "people", label: "People", lintel: "inside", href: "#officers", photo: PFH + "published/2025-e1-and-l1-bays-from-rear.jpg", line: "Chief Alicea, his deputies and the firefighters.", box: [52.75, 55.37, 6.94, 15.41] },
+      { bay: "history", label: "History", lintel: "inside", href: "#history", photo: PFH + "1902-city-hall-colorized.jpg", line: "Since 1815: the volunteers, the Great Fire of 1902 and twelve chiefs.", box: [61.42, 55.37, 6.94, 15.41] },
+      { bay: "remember", label: "Remember", lintel: "inside", href: "#remember", photo: PFH + "monument-with-prince-added_orig.jpg", line: "The 37 who made the Supreme Sacrifice.", box: [70.1, 55.37, 6.94, 15.41] },
+      { bay: "safety", label: "Safety", lintel: "inside", href: "#safety", photo: PFH + "published/2024-december-fire-prevention-truck-at-hdqts.jpg?1733926553", line: "Fire safety at home, the fire code and inspections.", box: [78.65, 55.37, 6.94, 15.41] },
+      { bay: "join", label: "Join", lintel: "inside", href: "#join", photo: PFH + "published/sanchez-ashley-with-mayor-sayegh-2025.jpg?1761826515", line: "Become a Paterson firefighter.", box: [87.38, 55.37, 6.94, 15.41] }
     ]
   },
 
@@ -176,7 +182,8 @@ window.SITE = {
      that matches a data block with `facts` (special, ems, prevention, community) becomes a panel. */
   bays: {
     home: ["hero", "partnerBanner", "tasks", "calls", "contact"],
-    firehouses: ["stations", "apparatus", "special", "ems"],
+    firehouses: ["stations"],
+    companies: ["apparatus", "special", "ems"],
     people: ["officers", "year", "gallery"],
     history: ["history"],
     remember: ["tribute", "roll"],

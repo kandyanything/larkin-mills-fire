@@ -1,5 +1,6 @@
-"""Paterson Fire Department concept, design 1 (one long page, paterson-fire/design-1/). Run with the
-repo served on 8765. Photos from patersonfirehistory.com cannot load here and fall back."""
+"""Paterson Fire Department concept, design 1 (one long page, paterson-fire/design-1/), with the owner's
+rendering of Fire Headquarters beside the headline. Run with the repo served on 8765. Photos from
+patersonfirehistory.com cannot load here and fall back."""
 import json
 from playwright.sync_api import sync_playwright
 URL = 'http://localhost:8765/paterson-fire/design-1/index.html'
@@ -24,7 +25,8 @@ with sync_playwright() as p:
     ctx, pg = page(); pg.goto(URL); pg.wait_for_timeout(2500)
     menu = pg.evaluate("Array.from(document.querySelectorAll('.nav a')).map(a => a.textContent.trim())")
     check('menu from the data', menu[:7] == ['Join', 'Firehouses', 'Companies', 'History', 'Remember', 'Safety', 'Contact'], menu)
-    check('hero: the headline and a framed photo with its credit', has(pg, '.hero--framed .hero-frame img') and 'Ron Bombaro' in pg.inner_text('.hero-frame') and pg.inner_text('#hero-h').startswith("Paterson's firefighters"))
+    r = pg.evaluate("[Math.round(document.querySelector('.hero').getBoundingClientRect().bottom), innerHeight, document.querySelector('.hero-pic img').getAttribute('src'), Math.round(document.querySelector('.hero-pic img').getBoundingClientRect().right), Math.round(document.querySelector('.hero--split h1').getBoundingClientRect().left)]")
+    check('hero: the whole rendering of headquarters beside the headline, on the first screen', has(pg, '.hero--split.hero--wide') and r[0] <= r[1] and r[2].endswith('firehouse-front-paterson.jpg') and r[3] <= r[4] and pg.inner_text('#hero-h').startswith("Paterson's firefighters"), r)
     order = pg.evaluate("Array.from(document.querySelectorAll('main > section')).map(s => s.id)")
     want = ['top', 'help', 'stations', 'calls', 'year', 'join', 'apparatus', 'special', 'ems', 'officers', 'safety', 'prevention', 'photos', 'history', 'remember', 'members', 'community', 'partners', 'contact']
     check('sections in the planned order', [x for x in order if x in want] == want, order)

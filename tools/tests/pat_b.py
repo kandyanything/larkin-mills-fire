@@ -1,6 +1,7 @@
-"""Paterson Fire Department concept, design 2 (firehouse doors, paterson-fire/), and the links to
-design 1. Run with the repo served on 8765. Every photo loads from patersonfirehistory.com, which a
-Claude workspace cannot reach, so here they all fall back to the grey stand-in."""
+"""Paterson Fire Department concept, design 2 (the owner's rendering of Fire Headquarters with seven
+doors, paterson-fire/), and the links to design 1. Run with the repo served on 8765. Every other photo
+loads from patersonfirehistory.com, which a Claude workspace cannot reach, so here they fall back to
+the grey stand-in."""
 import json
 from playwright.sync_api import sync_playwright
 URL = 'http://localhost:8765/paterson-fire/index.html'
@@ -28,7 +29,9 @@ with sync_playwright() as p:
     ctx, pg = page(); pg.goto(URL); pg.wait_for_timeout(2600)
     check('title and robots say concept', pg.title().startswith('Paterson Fire Department') and pg.get_attribute('meta[name=robots]', 'content').startswith('noindex'))
     labels = pg.evaluate("Array.from(document.querySelectorAll('.lintel')).map(e => e.textContent.trim())")
-    check('six doors on the drawn firehouse', labels == ['Firehouses', 'People', 'History', 'Remember', 'Safety', 'Join'] and pg.inner_text('.house-sign').startswith('PATERSON FIRE DEPARTMENT'), labels)
+    check('seven doors on the rendering of headquarters', labels == ['Firehouses', 'Companies', 'People', 'History', 'Remember', 'Safety', 'Join'] and has(pg, '.hero3--side .house--photo') and pg.evaluate("getComputedStyle(document.querySelector('.house-photo')).backgroundImage + document.querySelector('.house--photo').outerHTML").count('firehouse-front-paterson.jpg') > 0, labels)
+    r = pg.evaluate("[Math.round(document.querySelector('.house--photo').getBoundingClientRect().bottom), innerHeight]")
+    check('the first screen holds the whole firehouse', r[0] <= r[1], r)
     body = pg.evaluate("document.body.innerText")
     check('nothing left from the other sites', not any(w in body for w in LEFT), [w for w in LEFT if w in body])
     check('header button finds a firehouse', pg.inner_text('.site-header .btn') == 'Find your firehouse')
@@ -37,13 +40,15 @@ with sync_playwright() as p:
         check('pointing lifts door %d' % (i + 1), up(pg) == i)
     pg.mouse.move(300, 300); pg.wait_for_timeout(300)
     pg.evaluate("document.querySelectorAll('.bdoor')[0].focus()"); pg.keyboard.press('Enter'); pg.wait_for_timeout(600)
-    check('Firehouses door: seven firehouse cards, five rigs, special operations and EMS', bay(pg) == 'firehouses' and pg.locator('.sta').count() == 7 and pg.locator('.sheet').count() == 5 and has(pg, '#special') and has(pg, '#ems'))
+    check('Firehouses door: seven firehouse cards', bay(pg) == 'firehouses' and pg.locator('.bay:not([hidden]) .sta').count() == 7)
     pg.fill('#sta-q', 'rescue 2'); pg.wait_for_timeout(300)
     vis = pg.evaluate("Array.from(document.querySelectorAll('.sta')).filter(l => !l.hidden && l.offsetParent).map(l => l.querySelector('h3').textContent)")
     check('firehouse search: "rescue 2" finds Southside', vis == ['Squad 6, Rescue 2 and Rescue 1'], vis)
     pg.fill('#sta-q', 'hillcrest'); pg.wait_for_timeout(300)
     vis = pg.evaluate("Array.from(document.querySelectorAll('.sta')).filter(l => !l.hidden && l.offsetParent).map(l => l.querySelector('h3').textContent)")
     check('firehouse search: "hillcrest" finds Engine 2', vis == ['Engine 2'], vis)
+    go(pg, '#apparatus')
+    check('Companies door: five rigs, special operations and EMS', bay(pg) == 'companies' and pg.locator('.sheet').count() == 5 and has(pg, '#special') and has(pg, '#ems'))
     go(pg, '#officers'); t = pg.inner_text('#officers')
     check('People: Chief Alicea and the deputy chiefs', bay(pg) == 'people' and 'Alejandro Alicea' in t and 'November 29, 2023' in t and 'Michael Hall' in t and pg.locator('#photos img').count() == 20)
     go(pg, '#history')
@@ -63,7 +68,7 @@ with sync_playwright() as p:
     check('every placeholder section is tagged', set(tags) >= {'calls', 'officers', 'join', 'photos', 'safety', 'partners', 'contact'}, sorted(set(tags)))
     fell = pg.evaluate("Array.from(document.querySelectorAll('img[data-fell]')).length")
     check('photos that cannot load fall back to the stand-in', fell > 0, fell)
-    pg.click('.sample-bar a.tour-go'); pg.wait_for_timeout(1500); check('"See design 1" opens design 1', pg.url.rstrip('/').endswith('design-1') and has(pg, '.hero--framed'))
+    pg.click('.sample-bar a.tour-go'); pg.wait_for_timeout(1500); check('"See design 1" opens design 1', pg.url.rstrip('/').endswith('design-1') and has(pg, '.hero--split.hero--wide'))
     pg.click('.sample-bar a.tour-go'); pg.wait_for_timeout(1500); check('"See design 2" comes back', pg.url.rstrip('/').endswith('paterson-fire') and has(pg, '.house'))
     ctx.close()
 
@@ -75,7 +80,7 @@ with sync_playwright() as p:
     ctx.close()
 
     ctx, pg = page(); JS = open(__file__.replace('pat_b.py', 'contrast_js.txt')).read(); bad = []
-    for h in ['', '#stations', '#officers', '#history', '#remember', '#safety', '#join']:
+    for h in ['', '#stations', '#apparatus', '#officers', '#history', '#remember', '#safety', '#join']:
         go(pg, h); bad += pg.evaluate(JS)
     check('every piece of text has readable contrast', not bad, bad[:4])
     pg.goto(URL + '?alert'); pg.wait_for_timeout(1500)
@@ -83,7 +88,7 @@ with sync_playwright() as p:
     ctx.close()
 
     ctx, pg = page(390, 844, device_scale_factor=2, has_touch=True, is_mobile=True); bad = []
-    for h in ['', '#stations', '#officers', '#history', '#remember', '#safety', '#join', '#contact']:
+    for h in ['', '#stations', '#apparatus', '#officers', '#history', '#remember', '#safety', '#join', '#contact']:
         go(pg, h)
         if pg.evaluate("document.documentElement.scrollWidth > innerWidth + 1"): bad.append(h)
     check('phone: no sideways scroll anywhere', not bad, bad)

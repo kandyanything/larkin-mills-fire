@@ -99,7 +99,8 @@ and `data/site.js`. Code is copied per site, so a fix in one copy does not reach
 - Newest of all: `paterson-fire/` and `paterson-fire/design-1/` (the New Vernon code plus: the firehouse
   search hint from `stations.placeholder`, the footer's community link named by `community.navLabel`,
   call numbers with commas, `id="help"` on design 1's finder, room kept for a tribute photo that
-  loads from elsewhere). A career city department should start here.
+  loads from elsewhere, and `hero--wide` on design 1 so a wide rendering shows whole beside the
+  words). A career city department should start here.
 - Before that: `new-vernon-fire/` and `new-vernon-fire/design-1/` (the Newark code plus: data
   blocks with `facts` placed by name become panels, panels with `photos`, `tribute`, `calls.side`,
   officer list hidden when only the chief is named, `lintel: "inside"`, six openings including
@@ -261,16 +262,19 @@ and `data/site.js`. Code is copied per site, so a fix in one copy does not reach
   paid chiefs, a 17-entry history (Great Fire of 1902 with 459 buildings), the monument and all 37
   names, six recent big fires (2025 and 2026), prevention facts from the city code, 45,223 calls
   (2014, the latest published).
-- Pictures: **none stored**; 42 photos load from patersonfirehistory.com/uploads (photographers
-  credited in the captions) with the grey stand-in as fallback. A workspace cannot reach that host,
-  so they were never seen while building. The design 2 front is the **drawn** brick firehouse (six
-  doors); design 1 has a framed photo of Engine 1. The emblem is drawn ("PFD"), and the icons are
-  made from it.
-- Waiting on the owner: a rendering of a real Paterson firehouse (McBride Avenue headquarters) for
-  both tops, the patch artwork, the department's own social links, and copies of the photos if they
-  should be stored with the site. Confirm the non-emergency number (from a business listing).
+- Pictures: the owner's **rendering of Fire Headquarters** (`images/firehouse-front-paterson.jpg`,
+  1672 x 941, 16:9) tops both designs. Design 2: `layout: "side"`, seven doors measured on it (tops at
+  55.37%, 6.94% wide, lefts 35.35 to 87.38%), door names inside the doors; the doors are Firehouses,
+  Companies, People, History, Remember, Safety, Join. Design 1: the split hero, which turns `hero--wide`
+  for a picture this wide. Every other photo (42) loads from patersonfirehistory.com/uploads
+  (photographers credited in the captions) with the grey stand-in as fallback; a workspace cannot
+  reach that host, so they were never seen while building. The emblem is drawn ("PFD"), and the icons
+  are made from it.
+- Waiting on the owner: the patch artwork, the department's own social links, and copies of the
+  photos if they should be stored with the site. Confirm the non-emergency number (from a business
+  listing).
 - Notes and questions for the department: `paterson-fire/README.md`. Checks: `tools/tests/pat_b.py`
-  (design 2, 26 checks) and `tools/tests/pat1_b.py` (design 1, 14 checks), both with the contrast
+  (design 2, 28 checks) and `tools/tests/pat1_b.py` (design 1, 14 checks), both with the contrast
   check (which now skips text hidden from screen readers, such as the big rig codes).
 
 ## 6. What comes next

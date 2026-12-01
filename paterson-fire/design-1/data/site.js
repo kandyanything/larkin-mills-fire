@@ -21,11 +21,11 @@
    the call breakdown by type, the hiring steps (a typical New Jersey outline),
    the safety advice (general), the partner program and its prices, the
    sketch map. The department's phone number is from a business listing.
-   Photos: none are stored with the site. They load from Paterson Fire
-   History, and each belongs to the photographer credited there; a grey
-   stand-in shows if one cannot load. Ask the department (or the
-   photographers) before the site goes live. The firehouse at the top is
-   drawn; it becomes a picture of a real Paterson firehouse once there is one.
+   Photos: the firehouse at the top is the owner's rendering of Fire
+   Headquarters. Every other photo loads from Paterson Fire History and
+   belongs to the photographer credited there; a grey stand-in shows if one
+   cannot load. Ask the department (or the photographers) before the site
+   goes live.
 
    THIS IS A CAREER (PAID) CITY DEPARTMENT, so the volunteer parts of the
    template are switched off: no donations, no volunteer hours, no members
@@ -161,11 +161,10 @@ window.SITE = {
   nav: [["Join", "#join"], ["Firehouses", "#stations"], ["Companies", "#apparatus"], ["History", "#history"], ["Remember", "#remember"], ["Safety", "#safety"], ["Contact", "#contact"]],
   sections: ["hero", "partnerBanner", "tasks", "stations", "calls", "year", "join", "apparatus", "special", "ems", "officers", "safety", "prevention", "gallery", "history", "tribute", "roll", "community", "partners", "contact"],
 
-  /* A photo from Paterson Fire History in a frame beside the headline. With a picture of a real
-     Paterson firehouse, use `split` instead (see the Newark or New Vernon data). */
+  /* The owner's rendering of Fire Headquarters beside the headline. */
   hero: {
     photo: "",
-    framed: { src: PFH + "published/2025-e1-ferrara-pumper-at-scene.jpg", alt: "Engine 1's Ferrara pumper at a fire scene, 2025", caption: "Engine 1 at work, 2025. Ron Bombaro photo" },
+    split: { src: "images/firehouse-front-paterson.jpg", width: 1672, height: 941, alt: "Paterson Fire Department headquarters at twilight, in an artist's rendering: red brick with an arched glass entrance, flags out front, an arched clerestory over the apparatus floor, and seven white bay doors under the words Paterson Fire Department, Fire Headquarters" },
     title: "Paterson's firefighters. Since 1815.",
     text: "The {company} protects about 150,000 people in just under nine square miles: one of the most crowded cities in America, built of frame houses, narrow streets and the old mills by the Great Falls.",
     primary: { label: "Become a firefighter", href: "#join" },
