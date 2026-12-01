@@ -268,9 +268,10 @@ and `data/site.js`. Code is copied per site, so a fix in one copy does not reach
   Companies, People, History, Remember, Safety, Join. Design 1: the split hero, which turns `hero--wide`
   for a picture this wide. Every other photo (42) loads from patersonfirehistory.com/uploads
   (photographers credited in the captions) with the grey stand-in as fallback; a workspace cannot
-  reach that host, so they were never seen while building. The emblem is drawn ("PFD"), and the icons
-  are made from it.
-- Waiting on the owner: the patch artwork, the department's own social links, and copies of the
+  reach that host, so they were never seen while building. The emblem is the department's patch
+  (`images/brand/emblem.png`, the owner's photo cut out of its background and enlarged 3x), and the
+  icons are made from it.
+- Waiting on the owner: the department's own social links, and copies of the
   photos if they should be stored with the site. Confirm the non-emergency number (from a business
   listing).
 - Notes and questions for the department: `paterson-fire/README.md`. Checks: `tools/tests/pat_b.py`

@@ -50,7 +50,9 @@ latest published count.
 
 ## Photos
 
-The rendering of headquarters at the top is the only picture stored with the site. The other 42
+The rendering of headquarters at the top and the department's patch (`images/brand/emblem.png`, from
+the owner's photo, cut out of its background and enlarged; the site icons are made from it) are the
+only pictures stored with the site. The other 42
 photos load from Paterson Fire History's own server, with the
 photographer credited in the caption where the site gives one (Ron Bombaro, Todd Hollritt, Vincent
 Marchese, BTF and others). If one cannot load, a grey stand-in shows. A Claude workspace cannot
@@ -62,7 +64,6 @@ photographers. Copies stored with the site (the owner downloads them and sends t
 stop them breaking if Paterson Fire History moves things.
 
 Wanted from the owner:
-- the department's patch artwork (the emblem is drawn for now; set `emblemImage`);
 - the department's Facebook and Instagram addresses, if it has its own.
 
 ## To confirm with the department

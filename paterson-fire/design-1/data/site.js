@@ -44,8 +44,8 @@ window.SITE = {
   tagline: "Protecting the Silk City since 1815",
   orgWord: "department",
 
-  /* No emblem file yet: the emblem is drawn. Ask the department for its patch artwork and set
-     `emblemImage` to it. */
+  /* The department's patch, from the owner's photo of it, cut out of its background. */
+  emblemImage: "images/brand/emblem.png",
   emblemBottom: "Fire Department",
   shieldMark: "PFD",
   coatTown: "Paterson",
