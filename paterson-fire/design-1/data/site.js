@@ -430,7 +430,7 @@ window.SITE = {
       { rank: "Deputy Chief", name: "Jason Macones", photo: "images/people/jason-macones.jpg", note: "Captain of Engine 4 at Northside until 2019" },
       { rank: "Deputy Chief", name: "Orlando Rodriquez", note: "Named with the chief's deputies in 2025" },
       { rank: "Deputy Chief", name: "AJ Woods", note: "At the Blue Mass with the chief, May 2024" },
-      { rank: "Public Safety Director", name: "Jerry Speziale", note: "The city's Public Safety Director" }
+      { rank: "Public Safety Director", name: "Jerry Speziale", photo: "images/people/jerry-speziale.jpg", note: "The city's Public Safety Director" }
     ],
     captains: [],
     admin: []
