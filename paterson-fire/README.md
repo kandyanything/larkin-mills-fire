@@ -24,9 +24,10 @@ Each design is self-contained, with its own `data/site.js`. A change to the cont
   placeholder.
 - **Mayor André Sayegh** (`mayor`, id `mayor`): from the city's page for the mayor and news reports of
   his elections (mayor since July 1, 2018; third term won May 12, 2026, the first Paterson mayor to win
-  three in a row; the city's first Arab-American mayor). **No portrait yet: his initials stand in.** The
-  picture sent on December 1 was a watermarked Alamy preview, so it is not used: a licensed copy, or his
-  official portrait from the city, goes in `mayor.portrait`. One photo: with Firefighter Ashley Sanchez, 2025.
+  three in a row; the city's first Arab-American mayor). His portrait (`images/people/mayor-sayegh.jpg`) is
+  cropped from a small election-night photo the owner sent (a watermarked Alamy preview sent first was not
+  used). It is soft and shows bits of a campaign banner behind him: swap in his official city portrait when
+  there is one. One photo: with Firefighter Ashley Sanchez, 2025.
 - Design 2: two cards on the home page (`leaders`) lead to them; both are behind the People door, the
   chief first. Design 1: the chief's page follows the "What do you need" finder, the mayor's follows the
   deputies, and "Chief" is in the menu. The deputies' section no longer repeats the chief.
