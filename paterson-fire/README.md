@@ -14,17 +14,19 @@ Each design is self-contained, with its own `data/site.js`. A change to the cont
 
 ## The chief's and the mayor's pages
 
-- **Chief Alejandro "Alex" Alicea** (`chiefPage` in the data, id `chief`): a dark page of his own, from the
-  Paterson Firefighters Association's story of his swearing-in (patersonfmba.org, November 2023): the 12th
-  career chief, the first of Hispanic descent, born and educated in Paterson, a National Guard veteran, his
-  career from the ambulances in 1995 to chief, and four photos from the swearing-in. **The portrait and the
-  photos load from the Association's site (static.wixstatic.com), and nobody here has seen them: look at
-  each, and swap any that is not right.** The portrait is the story's featured photo. His own message to
-  the city is a placeholder.
+- **Chief Alejandro "Alex" Alicea** (`chiefPage` in the data, id `chief`): a dark page of his own, from
+  his entry on Paterson Fire History's list of chiefs (career dates and companies, the swearing-in at
+  headquarters) and the Paterson Firefighters Association's story of his swearing-in (November 2023): the
+  12th chief and the first Hispanic Chief of Department of the paid department, born and educated in
+  Paterson, a military veteran, his career from civilian EMT in 1995 to chief. The portrait is his "2024
+  Official Photo"; six photos of the swearing-in and four from his career, all with Paterson Fire
+  History's own captions, load from that site (not seen here). His own message to the city is a
+  placeholder.
 - **Mayor André Sayegh** (`mayor`, id `mayor`): from the city's page for the mayor and news reports of
   his elections (mayor since July 1, 2018; third term won May 12, 2026, the first Paterson mayor to win
-  three in a row; the city's first Arab-American mayor). **No portrait yet: his initials stand in.** Send
-  his official portrait and it goes in `mayor.portrait`. One photo: with Firefighter Ashley Sanchez, 2025.
+  three in a row; the city's first Arab-American mayor). **No portrait yet: his initials stand in.** The
+  picture sent on December 1 was a watermarked Alamy preview, so it is not used: a licensed copy, or his
+  official portrait from the city, goes in `mayor.portrait`. One photo: with Firefighter Ashley Sanchez, 2025.
 - Design 2: two cards on the home page (`leaders`) lead to them; both are behind the People door, the
   chief first. Design 1: the chief's page follows the "What do you need" finder, the mayor's follows the
   deputies, and "Chief" is in the menu. The deputies' section no longer repeats the chief.
@@ -87,8 +89,8 @@ Wanted from the owner:
 
 ## To confirm with the department
 
-- Deputy Chief "Jason Macones": a Captain Jason Macones left Engine 4 in 2019, and a "DC Macones"
-  appears in 2025 photo captions. Same person?
+- Deputy Chiefs Orlando "Rodriquez" (spelled so in Paterson Fire History's captions) and "AJ" Woods:
+  the spelling and full first name.
 - Lakeview: the page says 125 Trenton Avenue, other lists 127. The site uses 125.
 - Riverside: the page says 236 Lafayette Street, the firehouse list 237. The site uses 236. A 2021
   entry mentions plans to rebuild it; is it still in service as listed?

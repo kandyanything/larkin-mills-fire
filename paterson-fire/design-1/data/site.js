@@ -76,7 +76,7 @@ window.SITE = {
     sample: {
       calls: "45,223 calls is the department's 2014 total, the latest published. The breakdown by type is a placeholder. The big fires are real, from Paterson Fire History's incident pages.",
       officers: "The deputy chiefs named in news reports and on Paterson Fire History. The department's full command staff and their photos go here.",
-      chief: "His career and the photos come from the Paterson Firefighters Association. His own message to the city goes here.",
+      chief: "His career and photos come from Paterson Fire History and the Paterson Firefighters Association. His own message to the city goes here.",
       mayor: "From the city's page for the mayor and news reports. His portrait and his own words go here.",
       join: "New Jersey cities like Paterson hire firefighters through the Civil Service Commission. The steps and answers are a typical outline, to be confirmed with the department.",
       photos: "Every photo loads from Paterson Fire History and belongs to the photographer credited. The department would use its own, or ask first.",
@@ -326,39 +326,48 @@ window.SITE = {
     cta: { label: "Ask about EMS", topic: "General question" }
   },
 
-  /* Chief Alejandro Alicea's own page, from the Paterson Firefighters Association's story of his swearing-in
-     (patersonfmba.org, November 2023). The photos load from the Association's site; nobody here has seen them,
-     so look at each before showing the site. */
+  /* Chief Alejandro Alicea's own page, from Paterson Fire History's list of chiefs (his career, his
+     swearing-in and its captioned photos, read December 1, 2026) and the Paterson Firefighters
+     Association's story of his swearing-in (patersonfmba.org, November 2023). */
   chiefPage: {
     profile: true,
     id: "chief",
     kicker: "Chief of Department",
     name: "Alejandro \u201cAlex\u201d Alicea",
-    title: "Paterson's 12th career Chief of Department, sworn in November 29, 2023",
-    lead: "Born and educated in Paterson, he joined the department on its ambulances in 1995 and rose through every rank to lead it: the first chief of Hispanic descent in its history.",
-    portrait: "https://static.wixstatic.com/media/3bccfc_f0dcb9c92d26444aa78fe561769a550c~mv2.jpg/v1/fill/w_700,h_1050,al_c,q_85,enc_auto/3bccfc_f0dcb9c92d26444aa78fe561769a550c~mv2.jpg",
-    portraitAlt: "Chief Alejandro Alicea",
-    badges: ["First chief of Hispanic descent", "Born and educated in Paterson", "National Guard veteran", "With the department since 1995"],
+    title: "Paterson's 12th Chief of Department, sworn in November 29, 2023",
+    lead: "Born and educated in Paterson, he joined the department as a civilian EMT in 1995 and rose through every rank to lead it: the first Hispanic Chief of Department in the history of the paid Paterson Fire Department.",
+    portrait: PFH + "alicea-alejandro-2024-oficial-photo_orig.jpg",
+    portraitAlt: "Chief Alejandro Alicea, official photo, 2024",
+    badges: ["First Hispanic Chief of Department", "Born and educated in Paterson", "Military veteran", "With the department since 1995"],
     note: "The Paterson Firefighters Association calls him \u201ca charismatic leader\u201d: humble and quick with a laugh day to day, focused and determined when the work has to get done.",
     placeholder: "The chief's own message to the city goes here, in his words.",
     ladderTitle: "From the ambulance to the chief's office",
     ladder: [
-      { year: "1995", title: "EMS", text: "Joins as a civilian on the department's ambulances" },
-      { year: "2001", title: "Firefighter", text: "Shortly before September 11" },
-      { year: "2007", title: "Captain", text: "December 6" },
+      { year: "1995", title: "EMT", text: "June 22: a civilian EMT on the department's ambulances" },
+      { year: "2001", title: "Firefighter", text: "September 10, the day before 9/11. Engine 6, Rescues 1 and 2, Engine 7" },
+      { year: "2007", title: "Captain", text: "December 6. Engines 3 and 4" },
       { year: "2018", title: "Battalion Chief", text: "June 21" },
-      { year: "2020", title: "Deputy Chief", text: "July 2" },
-      { year: "2023", title: "Assistant Chief", text: "March 28, the department's 26th; Acting Chief from August" },
-      { year: "2023", title: "Chief of Department", text: "Sworn in November 29" }
+      { year: "2020", title: "Deputy Chief", text: "July 2. Training Chief, then Chief of Operations" },
+      { year: "2023", title: "Assistant Chief", text: "March 28, the department's 26th. Acting Chief from August 1" },
+      { year: "2023", title: "Chief of Department", text: "Sworn in November 29 at headquarters" }
     ],
-    photosTitle: "Sworn in, November 2023",
-    photos: [
-      { src: "https://static.wixstatic.com/media/3bccfc_5297a793d6e74edf8bc62237f1167066~mv2.jpg/v1/fill/w_1200,h_800,al_c,q_85,enc_auto/3bccfc_5297a793d6e74edf8bc62237f1167066~mv2.jpg", alt: "Chief Alicea's swearing-in, November 2023", caption: "From the swearing-in, November 2023" },
-      { src: "https://static.wixstatic.com/media/3bccfc_19220035d5b3489790d746c25c65dc54~mv2.jpg/v1/fill/w_1200,h_800,al_c,q_85,enc_auto/3bccfc_19220035d5b3489790d746c25c65dc54~mv2.jpg", alt: "Chief Alicea's swearing-in, November 2023", caption: "From the swearing-in, November 2023" },
-      { src: "https://static.wixstatic.com/media/3bccfc_9914e6fa9c0f497b838d51c76c236e53~mv2.jpg/v1/fill/w_1200,h_800,al_c,q_85,enc_auto/3bccfc_9914e6fa9c0f497b838d51c76c236e53~mv2.jpg", alt: "Chief Alicea's swearing-in, November 2023", caption: "From the swearing-in, November 2023" },
-      { src: "https://static.wixstatic.com/media/3bccfc_a9b36cccc8d8401395b0a1d708c0bf30~mv2.jpg/v1/fill/w_1200,h_800,al_c,q_85,enc_auto/3bccfc_a9b36cccc8d8401395b0a1d708c0bf30~mv2.jpg", alt: "Chief Alicea's swearing-in, November 2023", caption: "From the swearing-in, November 2023" }
+    galleries: [
+      { title: "Sworn in at headquarters, November 29, 2023", photos: [
+        { src: PFH + "oath-of-office_orig.jpg", caption: "Taking the oath with his family" },
+        { src: PFH + "mayor-presentuing-chief-shield_orig.jpg", caption: "Mayor Sayegh presents the Chief Engineer's helmet shield" },
+        { src: PFH + "acceptance-speech_orig.jpg", caption: "The acceptance speech" },
+        { src: PFH + "honor-guard-at-alicea-ceremony-2_orig.jpg", caption: "The Honor Guard, led by retired Captain Scott Parkin" },
+        { src: PFH + "chief-alicea-and-ffs_orig.jpg", caption: "With the firefighters of Tour 1 at Northside, his last command as a captain" },
+        { src: PFH + "crowd-ay-ceremony_orig.jpg", caption: "An overflow crowd" }
+      ] },
+      { title: "Through the ranks", photos: [
+        { src: PFH + "published/2005-bb-as-ff.jpg?1700928875", caption: "Firefighter, Tour 2: the 2005 ball book" },
+        { src: PFH + "alicea-lopez-alejandro-or-alex_orig.jpg", caption: "Captain of Engine 3: the 2011 ball book" },
+        { src: PFH + "2018-march-e4-l1-alicea_orig.jpg", caption: "Captain of Engine 4 (left), with Battalion Chiefs Luis Cruz and Orlando Rodriquez, March 2018" },
+        { src: PFH + "published/2025-chiefs-rodriquez-cleenput-woods-macones-aicea.jpg?1773530508", caption: "With Deputy Chiefs Orlando Rodriquez, Mike Cleenput, AJ Woods and Jason Macones, 2025. Peter Danzo photo" }
+      ] }
     ],
-    credit: "His career and the photos: the Paterson Firefighters Association (FMBA Locals 2 and 202), November 2023."
+    credit: "His career: Paterson Fire History and the Paterson Firefighters Association. Photos and captions: Paterson Fire History (patersonfirehistory.com)."
   },
 
   /* Mayor Andr\u00e9 Sayegh's page, from the city's page for the mayor (patersonnj.gov) and news reports of the
@@ -417,6 +426,8 @@ window.SITE = {
       { rank: "Deputy Chief", name: "Michael Cleenput", note: "Spoke for the department at the five-alarm chemical factory fire, April 2026" },
       { rank: "Deputy Chief", name: "Jose Molina", note: "At the Market Street fifth alarm, April 2025" },
       { rank: "Deputy Chief", name: "Jason Macones", note: "Captain of Engine 4 at Northside until 2019" },
+      { rank: "Deputy Chief", name: "Orlando Rodriquez", note: "Named with the chief's deputies in 2025" },
+      { rank: "Deputy Chief", name: "AJ Woods", note: "At the Blue Mass with the chief, May 2024" },
       { rank: "Public Safety Director", name: "Jerry Speziale", note: "The city's Public Safety Director" }
     ],
     captains: [],

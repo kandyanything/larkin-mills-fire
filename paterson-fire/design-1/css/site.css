@@ -1087,7 +1087,9 @@ dialog.dlg-report { width: min(96vw, 780px); }
 .profile-facts > div { padding: 14px 0; border-top: 1px solid var(--line); }
 .profile-facts dt { color: var(--accent); font-weight: 700; font-size: .875rem; letter-spacing: .08em; text-transform: uppercase; }
 .profile-facts dd { margin: 4px 0 0; font-size: 1.0625rem; line-height: 1.45; }
-.profile-photos { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.profile-photos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.profile-photos[data-n="4"] { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 760px) { .profile-photos, .profile-photos[data-n="4"] { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .profile-photos figure { margin: 0; }
 .profile-photos img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 8px; background: var(--dusk-2); }
 .profile-photos figcaption { margin-top: 6px; color: var(--ink-2); font-size: .875rem; }
