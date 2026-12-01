@@ -33,7 +33,7 @@ with sync_playwright() as p:
     body = pg.evaluate("document.body.innerText")
     check('nothing left from the other sites', not any(w in body for w in LEFT), [w for w in LEFT if w in body])
     check('seven firehouses, five rig tabs', pg.locator('.sta').count() == 7 and pg.locator('.rig-tab').count() == 5)
-    check("the chief's page: career ladder and ten photos; the deputies follow later without him", pg.locator('#chief .profile-ladder li').count() == 7 and pg.locator('#chief .profile-photos img').count() == 10 and pg.locator('#officers').inner_text().count('Deputy Chief') >= 4 and pg.locator('#officers .chief').count() == 0)
+    check("the chief's page: career ladder and eight photos; the deputies follow later without him", pg.locator('#chief .profile-ladder li').count() == 7 and pg.locator('#chief .profile-photos img').count() == 8 and pg.locator('#officers').inner_text().count('Deputy Chief') >= 4 and pg.locator('#officers .chief').count() == 0)
     check("the mayor's page, with his photo", 'Sayegh' in pg.inner_text('#mayor') and pg.get_attribute('#mayor .profile-pic img', 'src').endswith('mayor-sayegh.jpg'))
     check('history: 17 entries and 12 chiefs; 37 names on the roll', pg.locator('#history .timeline li').count() == 17 and pg.locator('.chiefs li').count() == 12 and pg.locator('#members .roll li').count() == 37)
     check('the monument section comes after the history', pg.evaluate("document.getElementById('history').compareDocumentPosition(document.getElementById('remember')) & 4") and 'We remember.' in pg.inner_text('#remember'))

@@ -390,9 +390,7 @@ window.SITE = {
       ] },
       { title: "Through the ranks", photos: [
         { src: PFH + "published/2005-bb-as-ff.jpg?1700928875", caption: "Firefighter, Tour 2: the 2005 ball book" },
-        { src: PFH + "alicea-lopez-alejandro-or-alex_orig.jpg", caption: "Captain of Engine 3: the 2011 ball book" },
-        { src: PFH + "2018-march-e4-l1-alicea_orig.jpg", caption: "Captain of Engine 4 (left), with Battalion Chiefs Luis Cruz and Orlando Rodriquez, March 2018" },
-        { src: PFH + "published/2025-chiefs-rodriquez-cleenput-woods-macones-aicea.jpg?1773530508", caption: "With Deputy Chiefs Orlando Rodriquez, Mike Cleenput, AJ Woods and Jason Macones, 2025. Peter Danzo photo" }
+        { src: PFH + "alicea-lopez-alejandro-or-alex_orig.jpg", caption: "Captain of Engine 3: the 2011 ball book" }
       ] }
     ],
     credit: "His career: Paterson Fire History and the Paterson Firefighters Association. Photos and captions: Paterson Fire History (patersonfirehistory.com)."
@@ -455,7 +453,6 @@ window.SITE = {
       { rank: "Deputy Chief", name: "Michael Cleenput", photo: "images/people/michael-cleenput.jpg", note: "Spoke for the department at the five-alarm chemical factory fire, April 2026" },
       { rank: "Deputy Chief", name: "Jose Molina", photo: "images/people/jose-molina.jpg", note: "At the Market Street fifth alarm, April 2025" },
       { rank: "Deputy Chief", name: "Jason Macones", photo: "images/people/jason-macones.jpg", note: "Captain of Engine 4 at Northside until 2019" },
-      { rank: "Deputy Chief", name: "Orlando Rodriquez", photo: "images/people/orlando-rodriquez.jpg", note: "Named with the chief's deputies in 2025" },
       { rank: "Deputy Chief", name: "AJ Woods", photo: "images/people/aj-woods.jpg", note: "At the Blue Mass with the chief, May 2024" },
       { rank: "Public Safety Director", name: "Jerry Speziale", photo: "images/people/jerry-speziale.jpg", note: "The city's Public Safety Director" }
     ],

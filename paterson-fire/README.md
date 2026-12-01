@@ -88,8 +88,7 @@ Wanted from the owner:
 
 ## To confirm with the department
 
-- Deputy Chiefs Orlando "Rodriquez" (spelled so in Paterson Fire History's captions) and "AJ" Woods:
-  the spelling and full first name.
+- Deputy Chief "AJ" Woods: his full first name.
 - Lakeview: the page says 125 Trenton Avenue, other lists 127. The site uses 125.
 - Riverside: the page says 236 Lafayette Street, the firehouse list 237. The site uses 236. A 2021
   entry mentions plans to rebuild it; is it still in service as listed?
