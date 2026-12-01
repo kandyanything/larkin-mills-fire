@@ -1,0 +1,98 @@
+# Paterson Fire Department, website concept
+
+A pitch for the Paterson Fire Department (Paterson, NJ), a career city department, in two designs
+with the same content. Neither is the department's site: every page says so, search engines are
+kept out, and no form sends anything.
+
+- **Design 2, the firehouse** (this folder): a drawn brick firehouse with six doors: Firehouses,
+  People, History, Remember, Safety and Join. Each opens its own short page.
+- **Design 1, one long page** (`design-1/`): dark navy and gold with drifting sparks, a framed
+  photo of Engine 1 under the headline, and everything on one scrolling page.
+
+Each design is self-contained, with its own `data/site.js`. A change to the content goes in both.
+
+## Where the content comes from
+
+Paterson Fire History (patersonfirehistory.com), read December 1, 2026. It is kept by retired
+members and friends of the department, not by the department ("the City of Paterson Fire
+Department does not own or operate the website"). From it:
+
+- the seven firehouses in service and what runs from each (each firehouse page lists its current
+  occupants), with the headquarters offices;
+- the companies and rigs: the Ferrara pumpers, Ladder 1's Pierce Arrow tower, Rescue 2, Rescue 1,
+  Squad 6 and 6A, HazMat 1, Marine 5, the RAC Unit, Field-Com, Tender 1, the EMS units;
+- the twelve chiefs of the paid department, 1890 to today;
+- the history from Passaic Engine Company No. 1 (July 4, 1815), the Great Fire of 1902, the
+  Quackenbush warehouse (1938), the Alexander Hamilton Hotel (1984) and the rest;
+- the 37 names on the Memorial Monument, and the monument's own story;
+- the recent big fires (2025 and 2026 incident pages) and the special operations entries;
+- the 1,461 firefighters who served from 1890 to 2024;
+- every photo (see below).
+
+From news reports: Chief Alejandro Alicea (sworn in November 29, 2023, the first Hispanic American
+chief; News 12, CBS, Firehouse.com), Deputy Chief Michael Hall (first African-American deputy chief,
+January 2024), Deputy Chief Michael Cleenput (ABC 7, April 2026), Public Safety Director Jerry
+Speziale (1st Responder News, 2026). From the city's site: the 27,000-square-foot headquarters at
+300 McBride Avenue; City Hall, 155 Market St., (973) 321-1600. From the city code: multi-family
+registration and the false-alarm warnings and fees. From Wikipedia: 45,223 calls in 2014, the
+latest published count.
+
+## Placeholders (tagged "Sample" on the page)
+
+- The call breakdown by type (the total is the real 2014 figure).
+- The hiring steps and answers: a typical New Jersey Civil Service outline, to confirm.
+- The safety advice: general advice, not the department's own.
+- The partner program, its prices and its "Example" businesses (a city department needs its
+  attorneys' approval for sponsors).
+- The sketch map.
+- The non-emergency number, (973) 321-1401, comes from a business listing. **Confirm it.**
+
+## Photos
+
+None are stored with the site. All 42 load from Paterson Fire History's own server, with the
+photographer credited in the caption where the site gives one (Ron Bombaro, Todd Hollritt, Vincent
+Marchese, BTF and others). If one cannot load, a grey stand-in shows. A Claude workspace cannot
+reach that server, so the photos were never seen while building and the checks run with the
+stand-in: look through both designs in a browser.
+
+Before this goes live, the department should use its own photos or get permission from the
+photographers. Copies stored with the site (the owner downloads them and sends them) would also
+stop them breaking if Paterson Fire History moves things.
+
+Wanted from the owner:
+- a rendering of a real Paterson firehouse for the top of both designs (the McBride Avenue
+  headquarters would be the natural one), to replace the drawn firehouse on design 2 and the framed
+  photo on design 1, as for Newark and New Vernon;
+- the department's patch artwork (the emblem is drawn for now; set `emblemImage`);
+- the department's Facebook and Instagram addresses, if it has its own.
+
+## To confirm with the department
+
+- Deputy Chief "Jason Macones": a Captain Jason Macones left Engine 4 in 2019, and a "DC Macones"
+  appears in 2025 photo captions. Same person?
+- Lakeview: the page says 125 Trenton Avenue, other lists 127. The site uses 125.
+- Riverside: the page says 236 Lafayette Street, the firehouse list 237. The site uses 236. A 2021
+  entry mentions plans to rebuild it; is it still in service as listed?
+- Firefighter James Johnson: 1866 in the text, 1869 in the table. The site uses 1866 (the fire
+  was July 8, 1866).
+- Firefighter Thomas J. Calamita: May 8, 1978 on the fires page (84 Lyon Street); check the
+  Supreme Sacrifice page, which may show 1975. The site uses 1978.
+- Ladder 2 and Ladder 3: which rigs they run now.
+- The EMS units and the ambulance count (the overview says nine).
+- The memorial service date each year (the site says "every spring").
+
+## Data switches used
+
+`orgWord`, `headerCta`, `mobileCta`, `mobileCall` (no donations), `bays` (design 2), `sections` and
+`nav` (design 1), `special`, `ems`, `prevention` and `community` (panels from `facts`, `special`
+with three photos), `tribute` (the monument, id `remember`), `roll` (the 37), `officers.portraits:
+"initials"`, `stations.placeholder` and `community.navLabel` (new: the firehouse search hint and the
+footer link's name), `hero.framed` (design 1), `weather` (Paterson).
+
+Code changes for this build (this folder's `js/` and `design-1/js/` only): the firehouse search
+hint comes from `stations.placeholder` (it said "Ironbound"); the footer's community link uses
+`community.navLabel`; the call bars print numbers with commas; design 1's finder has `id="help"`
+so the tour can stop there; a tribute photo keeps room for its words before it loads (CSS).
+
+Checks: `tools/tests/pat_b.py` (design 2, 26 checks) and `tools/tests/pat1_b.py` (design 1, 14
+checks), both with the text-contrast check.

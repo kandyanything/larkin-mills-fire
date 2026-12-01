@@ -1,4 +1,4 @@
-/* Lists visible text whose contrast with its background is below WCAG AA (4.5, or 3 for large text). Used by nwk1_b.py. */
+/* Lists visible text whose contrast with its background is below WCAG AA (4.5, or 3 for large text). Used by nwk1_b.py, pat_b.py and pat1_b.py. Decorative text hidden from screen readers is skipped. */
 (() => {
   function rgba(s) { var m = s.match(/rgba?\(([^)]+)\)/); if (!m) return null; var p = m[1].split(',').map(parseFloat); return [p[0], p[1], p[2], p.length > 3 ? p[3] : 1]; }
   function lum(c) { var a = c.slice(0, 3).map(function (v) { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }); return .2126 * a[0] + .7152 * a[1] + .0722 * a[2]; }
@@ -8,7 +8,7 @@
     if (!el.offsetParent && getComputedStyle(el).position !== 'fixed') return;
     var own = Array.prototype.some.call(el.childNodes, function (n) { return n.nodeType === 3 && n.textContent.trim().length > 1; });
     if (!own) return;
-    if (el.closest('dialog:not([open]), [hidden], .wl, svg, .hero, .tribute, .ad, .partner-banner, .pb, .bdoor, .sheet-photo, figure')) return;
+    if (el.closest('dialog:not([open]), [hidden], [aria-hidden="true"], .wl, svg, .hero, .tribute, .ad, .partner-banner, .pb, .bdoor, .sheet-photo, figure')) return;
     var cs = getComputedStyle(el); if (cs.visibility === 'hidden' || +cs.opacity < .5) return;
     var b = bg(el); if (!b) return; var f = rgba(cs.color); if (!f) return;
     var L1 = lum(f), L2 = lum(b), ratio = (Math.max(L1, L2) + .05) / (Math.min(L1, L2) + .05);

@@ -1,0 +1,547 @@
+/* ============================================================================
+   SITE DATA — Paterson Fire Department (website concept)
+
+   DESIGN 2 of two. Design 1, one long dark page, is in design-1/.
+
+   A CONCEPT, NOT THE DEPARTMENT'S SITE. It was built to show the Paterson
+   Fire Department what a website of its own could do.
+
+   WHERE THE CONTENT COMES FROM
+   Real, from Paterson Fire History (patersonfirehistory.com, read December 1,
+   2026), a history site kept by retired members and friends of the
+   department, not by the department itself: the seven firehouses and what
+   runs from each, the companies and special units, the twelve chiefs of the
+   paid department, the 37 names on the Memorial Monument, the history from
+   1815, the Great Fire of 1902, the recent big fires, the Fire Prevention
+   Bureau and headquarters. From news reports: Chief Alejandro Alicea (sworn
+   in November 29, 2023) and Deputy Chiefs Michael Hall and Michael Cleenput.
+   From the city's site: the headquarters building and City Hall's number.
+   From the city code: multi-family registration and false-alarm fees.
+   Placeholder, and tagged "Sample" on the page (see `concept.sample` below):
+   the call breakdown by type, the hiring steps (a typical New Jersey outline),
+   the safety advice (general), the partner program and its prices, the
+   sketch map. The department's phone number is from a business listing.
+   Photos: none are stored with the site. They load from Paterson Fire
+   History, and each belongs to the photographer credited there; a grey
+   stand-in shows if one cannot load. Ask the department (or the
+   photographers) before the site goes live. The firehouse at the top is
+   drawn; it becomes a picture of a real Paterson firehouse once there is one.
+
+   THIS IS A CAREER (PAID) CITY DEPARTMENT, so the volunteer parts of the
+   template are switched off: no donations, no volunteer hours, no members
+   with day jobs, no juniors. `bays` below decides which sections sit behind
+   which door.
+   ========================================================================== */
+var PFH = "https://www.patersonfirehistory.com/uploads/6/2/4/2/62422807/";
+
+window.SITE = {
+  town: "Paterson",
+  state: "NJ",
+  station: "PFD",
+  founded: 1815,
+  companyTemplate: "{town} Fire Department",
+  shortTemplate: "{town} Fire Department",
+  tagline: "Protecting the Silk City since 1815",
+  orgWord: "department",
+
+  /* No emblem file yet: the emblem is drawn. Ask the department for its patch artwork and set
+     `emblemImage` to it. */
+  emblemBottom: "Fire Department",
+  shieldMark: "PFD",
+  coatTown: "Paterson",
+  coatPanel: "shoulders",
+  coatLine: "Fire Department",
+  mapPin: "HQ",
+  parkName: " ",
+
+  /* Paint for anything drawn (the coat, the firehouse, the trucks): red over white, as on the rigs. */
+  livery: { body: "#A8141C", upper: "#F5F3EC", stripe: "#F5F3EC", letter: "#E9B949" },
+  accent: "#A8141C",
+
+  templateControls: false,
+  otherDesign: { label: "See design 1", href: "design-1/" },
+  motion: { density: 1 },
+
+  /* A city department takes no donations, so the header button and the phone bar point elsewhere. */
+  headerCta: { label: "Find your firehouse", href: "#stations" },
+  mobileCta: { label: "Firehouses", href: "#stations", icon: "pin" },
+  mobileCall: "Non-emergency",
+
+  /* Concept mode: a label that stays on screen, and a "Sample" tag under the heading of every
+     section that holds placeholder content. Remove `concept` and `sampleBanner` only when the
+     department has bought the site and supplied its own content. */
+  concept: {
+    badge: "Website concept",
+    badgeNote: "Not the official site of the Paterson Fire Department.",
+    sample: {
+      calls: "45,223 calls is the department's 2014 total, the latest published. The breakdown by type is a placeholder. The big fires are real, from Paterson Fire History's incident pages.",
+      officers: "The chief and the deputy chiefs named in news reports and on Paterson Fire History. The department's full command staff, their photos and the chief's own words go here.",
+      join: "New Jersey cities like Paterson hire firefighters through the Civil Service Commission. The steps and answers are a typical outline, to be confirmed with the department.",
+      photos: "Every photo loads from Paterson Fire History and belongs to the photographer credited. The department would use its own, or ask first.",
+      safety: "General fire safety advice. The department can put its own here.",
+      partners: "A proposal. The businesses are invented, and a city department's sponsorships need the city's legal approval first.",
+      contact: "The department's number is from a business listing: confirm it. The map is a sketch that holds the place of a live map."
+    }
+  },
+  sampleBanner: "Website concept for the {company}. This is not the department's official site, and nothing here takes payments or delivers messages.",
+
+  welcome: {
+    on: true, id: "launch",
+    title: "Welcome to our new site.",
+    text: "Everything about the {company} in one place: seven firehouses, how to become a firefighter, fire safety at home and 211 years of history.",
+    links: [{ label: "Become a firefighter", href: "#join" }, { label: "Find your firehouse", href: "#stations" }, { label: "Our history", href: "#history" }],
+    button: "Take a look around"
+  },
+
+  contact: {
+    address: "300 McBride Ave",
+    cityLine: "Paterson, NJ 07501",
+    nonEmergency: "(973) 321-1401",
+    email: "",
+    emailLabel: "",
+    drill: "",
+    meeting: "",
+    extra: [
+      ["Fire Headquarters", "300 McBride Ave."],
+      ["Fire Prevention Bureau", "At headquarters"],
+      ["Paterson City Hall", "155 Market St., (973) 321-1600"]
+    ],
+    mapStreets: ["McBride Ave", "Spruce St", "Market St", "Passaic River"],
+    social: [
+      { label: "Paterson Fire History", url: "https://www.patersonfirehistory.com/" },
+      { label: "The Fire Division on the city's site", url: "https://patersonnj.gov/department/division.php" }
+    ]
+  },
+
+  signLines: ["Now hiring", "Apply through Civil Service"],
+
+  /* Live weather alerts from the National Weather Service for the city: they appear under the
+     top strip by themselves. Add ?alert to the address to see one. */
+  weather: { lat: 40.9168, lon: -74.1718, place: "Paterson" },
+
+  /* The guided tour, for showing the site to the department. Start it from the "Website concept"
+     label or by adding ?tour to the address.
+     SET `offer.price` (your yearly price) and `offer.contact` before you show it. */
+  tour: {
+    button: "Take the 60-second tour",
+    seconds: 7,
+    steps: [
+      { at: "top", title: "Built for the Paterson Fire Department", text: "Seven firehouses, 37 names on the monument and 211 years of history, in a site of the department's own. Here is what it would do, in about a minute.", action: "welcome", actionLabel: "Play the welcome" },
+      { at: "help", title: "Residents find what they need", text: "Type a word and the right answer comes up: smoke alarms, inspections, the fire code, jobs." },
+      { at: "stations", title: "Every neighborhood's firehouse", text: "All seven firehouses with their companies and addresses, from Hillcrest to Lakeview." },
+      { at: "join", title: "It recruits", text: "A visitor types a last name and sees it on the coat, then learns how Paterson hires through Civil Service.", action: "apply", actionLabel: "Open the interest form" },
+      { at: "officers", title: "The people who lead", text: "Chief Alejandro Alicea and his deputy chiefs, in place of a page of names." },
+      { at: "history", title: "History, told properly", text: "From Passaic Engine Company No. 1 in 1815 to the Great Fire of 1902 and the twelve chiefs since." },
+      { at: "remember", title: "The 37", text: "Every firefighter who made the Supreme Sacrifice, with the monument at headquarters." },
+      { at: "safety", title: "Fewer fires", text: "Fire safety at home, the fire code and the Fire Prevention Bureau, written for residents and landlords." },
+      { at: "partners", title: "And partners can help pay for it", text: "If the city allows it, local businesses could sponsor fire-safety outreach, and each would get a monthly report.", action: "report", actionLabel: "See a sample report" },
+      { end: true, title: "What it costs the department" }
+    ],
+    offer: {
+      price: 1800,      /* PLACEHOLDER: your yearly price */
+      lines: [
+        "{count} community partners at the prices on this page would bring in {total} a year, with the city's approval.",
+        "The site, hosting, updates and support cost {price} a year.",
+        "That leaves {left} a year for recruiting and fire-safety outreach."
+      ],
+      note: "Example figures, to be agreed.",
+      qrLabel: "Open it on your own phone",
+      qrText: "Point the camera at the code.",
+      contact: "",      /* PLACEHOLDER: "Your Name, 973-555-0100, you@example.com" */
+      contactBlank: "Your name, phone and email go here."
+    }
+  },
+
+  /* Site-wide notice under the header. Set active:false to hide it. */
+  alert: { active: true, text: "Heating season: keep space heaters three feet from anything that can burn, and plug them straight into the wall.", link: { label: "Fire safety at home", href: "#safety" } },
+
+  /* The front of the firehouse. Drawn for now: with a picture of a real Paterson firehouse, set
+     `photo`, `width`, `height` and a `box` on each door (see the Newark or New Vernon data). */
+  front: {
+    sign: "{company}",
+    est: "Since 1815",
+    hint: "Point at a door to look inside.",
+    hintTouch: "Tap a door to look inside. Swipe to see the whole firehouse.",
+    doors: [
+      { bay: "firehouses", label: "Firehouses", href: "#stations", photo: PFH + "2023-photo-of-mcbride-fh-with-companies-1_orig.jpg", line: "Seven firehouses, the companies, rescue and EMS." },
+      { bay: "people", label: "People", href: "#officers", photo: PFH + "published/2025-e1-and-l1-bays-from-rear.jpg", line: "Chief Alicea, his deputies and the firefighters." },
+      { bay: "history", label: "History", href: "#history", photo: PFH + "1902-city-hall-colorized.jpg", line: "Since 1815: the volunteers, the Great Fire of 1902 and twelve chiefs." },
+      { bay: "remember", label: "Remember", href: "#remember", photo: PFH + "monument-with-prince-added_orig.jpg", line: "The 37 who made the Supreme Sacrifice." },
+      { bay: "safety", label: "Safety", href: "#safety", photo: PFH + "published/2024-december-fire-prevention-truck-at-hdqts.jpg?1733926553", line: "Fire safety at home, the fire code and inspections." },
+      { bay: "join", label: "Join", href: "#join", photo: PFH + "published/sanchez-ashley-with-mayor-sayegh-2025.jpg?1761826515", line: "Become a Paterson firefighter." }
+    ]
+  },
+
+  /* Which sections sit behind which door. Names are the section builders in js/site.js; a name
+     that matches a data block with `facts` (special, ems, prevention, community) becomes a panel. */
+  bays: {
+    home: ["hero", "partnerBanner", "tasks", "calls", "contact"],
+    firehouses: ["stations", "apparatus", "special", "ems"],
+    people: ["officers", "year", "gallery"],
+    history: ["history"],
+    remember: ["tribute", "roll"],
+    safety: ["safety", "prevention", "community", "partners"],
+    join: ["join"]
+  },
+
+  hero: {
+    photo: "",
+    title: "Seven firehouses. One city. Since 1815.",
+    text: "The {company} protects about 150,000 people in just under nine square miles: one of the most crowded cities in America, built of frame houses, narrow streets and the old mills by the Great Falls.",
+    primary: { label: "Become a firefighter", href: "#join" },
+    secondary: { label: "Find your firehouse", href: "#stations" }
+  },
+
+  tasks: {
+    title: "What do you need from us?",
+    placeholder: "Try smoke alarm, inspection or exam",
+    items: [
+      { icon: "phone", title: "Emergency?", text: "Fire, smoke, a medical emergency or a dangerous condition: call 911 first.", action: "Call 911", href: "tel:911", words: "fire smoke ambulance ems gas leak emergency hurt" },
+      { icon: "ladder", title: "Become a Paterson firefighter", text: "Paterson hires through the New Jersey Civil Service Commission.", action: "How hiring works", href: "#join", words: "job career hire hiring apply exam test civil service recruit salary" },
+      { icon: "pin", title: "Find your firehouse", text: "Seven firehouses, from Hillcrest to Lakeview.", action: "See all seven", href: "#stations", words: "station firehouse engine ladder rescue company address neighborhood" },
+      { icon: "alarm", title: "Smoke and CO alarms", text: "Where they go, when to test them and when to replace them.", action: "Fire safety at home", href: "#safety", words: "smoke detector carbon monoxide co battery alarm" },
+      { icon: "report", title: "Inspections and the fire code", text: "The Fire Prevention Bureau at headquarters: inspections, the fire code and fire investigations.", action: "About the bureau", href: "#prevention", words: "inspection inspector permit code violation business certificate arson investigation" },
+      { icon: "key", title: "Own a building with three or more apartments?", text: "It registers with the Bureau of Fire Prevention every year.", action: "What landlords need to know", href: "#prevention", words: "landlord multi family multiple dwelling apartment registration fee false alarm" },
+      { icon: "clock", title: "The department's history", text: "From Passaic Engine Company No. 1 in 1815 to today.", action: "See the timeline", href: "#history", words: "history past old chiefs 1902 conflagration great fire volunteers museum" },
+      { icon: "mail", title: "Honor the fallen", text: "The 37 names on the Memorial Monument at Fire Headquarters.", action: "We remember", href: "#remember", words: "memorial monument supreme sacrifice line of duty fallen service" }
+    ]
+  },
+
+  /* The firehouses in service, from Paterson Fire History's firehouse pages (each lists its
+     current occupants). Shown as a searchable list of cards. */
+  stations: {
+    title: "Seven firehouses",
+    text: "Every neighborhood has one. Find yours.",
+    placeholder: "Try Hillcrest or Rescue 2",
+    items: [
+      { number: "HQ", units: ["E7", "BN4", "RAC"], photo: PFH + "2023-photo-of-mcbride-fh-with-companies-1_orig.jpg", photoAlt: "Paterson apparatus lined up on the apron at Fire Headquarters, April 2023", name: "Fire Headquarters: Engine 7", address: "300 McBride Ave.", area: "Headquarters, opened 2015" },
+      { number: "1", units: ["E1", "L1", "EMS"], photo: PFH + "published/2025-e1-and-l1-bays-from-rear.jpg", photoAlt: "Engine 1 and Ladder 1 in their bays at Madison Avenue, 2025 (Jostany Acosta photo)", name: "Engine 1 and Ladder 1", address: "850 Madison Ave.", area: "Madison Avenue, Eastside" },
+      { number: "2", units: ["E2", "EMS"], photo: PFH + "2020-july-at-quarters_orig.jpg", photoAlt: "Engine 2 at the Hillcrest firehouse, July 2020 (Vincent Marchese photo)", name: "Engine 2", address: "221 Union Ave.", area: "Hillcrest" },
+      { number: "3", units: ["E3", "HM1", "EMS"], photo: PFH + "2021-april-6-e3-hazmat-1_orig.jpg", photoAlt: "HazMat 1 and Engine 3 at the Lakeview firehouse, April 2021 (Vincent Marchese photo)", name: "Engine 3 and HazMat 1", address: "125 Trenton Ave.", area: "Lakeview" },
+      { number: "4", units: ["E4", "L2", "BN3"], photo: PFH + "2020-november-1st-res-news-e4-l1_orig.jpg", photoAlt: "Engine 4 and Ladder 2 at the Northside firehouse, 2020", name: "Engine 4 and Ladder 2", address: "48 Temple St.", area: "Northside" },
+      { number: "5", units: ["E5", "L3", "BN2"], photo: PFH + "2021-feb_orig.jpg", photoAlt: "The Riverside firehouse on Lafayette Street, February 2021", name: "Engine 5 and Ladder 3", address: "236 Lafayette St.", area: "Riverside" },
+      { number: "6", units: ["SQ6", "R2", "R1", "BN1"], photo: PFH + "2026-may-8-southside-with-rescue-1-hollritt-photo-2_orig.jpg", photoAlt: "Rescue 1 at the Southside firehouse, May 2026 (Todd Hollritt photo)", name: "Squad 6, Rescue 2 and Rescue 1", address: "136 Getty Ave.", area: "Southside" }
+    ],
+    officesTitle: "Headquarters and offices",
+    offices: [
+      ["Fire Headquarters", "300 McBride Ave.: the Chief of Department, the tour commanders and Battalion 4"],
+      ["Fire Prevention Bureau", "At headquarters: inspections, arson investigations, public education"],
+      ["Office of Emergency Management", "At headquarters, with the emergency operations center"],
+      ["EMS Headquarters", "850 Madison Ave. (Car 9), with the apparatus repair shop"],
+      ["Communications Division", "Upstairs at the Northside firehouse, 48 Temple St."]
+    ],
+    foot: "Seven firehouses in four battalions, each tour led by a deputy chief tour commander."
+  },
+
+  year: {
+    title: "The department, by the numbers",
+    text: "What it takes to protect one of America's most crowded cities around the clock.",
+    stats: [
+      { n: 7, label: "firehouses in four battalions" },
+      { n: 1461, label: "firefighters served from 1890 to 2024" },
+      { n: 12, label: "chiefs of the paid department since 1890" },
+      { n: 211, label: "years since the first company, in 1815" }
+    ]
+  },
+
+  calls: {
+    year: 2014,
+    total: 45223,
+    label: "calls for service in 2014, the latest published count",
+    note: "Fires, rescues, medical emergencies and hazardous conditions, in a city of frame houses and old mills.",
+    byType: [
+      { label: "Medical emergencies", n: 21800 }, { label: "Fire alarms", n: 6100 }, { label: "Hazardous conditions", n: 3900 }, { label: "Car accidents", n: 2700 },
+      { label: "Building fires", n: 1350 }, { label: "Vehicle and outside fires", n: 1300 }, { label: "Rescues", n: 900 }, { label: "Other", n: 7173 }
+    ],
+    recentTitle: "Recent big fires",
+    recent: [
+      { when: "Mar 1, 2026", type: "3rd alarm: two apartment buildings, 24 displaced", where: "Getty Ave. at Thomas St.", units: [] },
+      { when: "Sep 10, 2025", type: "3rd alarm: two frame homes, 39 displaced", where: "Elm St.", units: ["E2", "E4", "SQ6", "E7", "L1", "L2", "R2"] },
+      { when: "Aug 2025", type: "Water main break: tender task force", where: "Citywide", units: ["T1", "E8"] },
+      { when: "Apr 13, 2025", type: "5th alarm: a former bank", where: "Market St.", units: ["E4", "E7", "E1", "SQ6", "L2", "L1", "R2"] },
+      { when: "Feb 23, 2025", type: "5th alarm: frame buildings, 40 displaced", where: "Totowa Ave.", units: ["E4", "E2", "E7", "SQ6", "L2", "L3", "R2"] },
+      { when: "Feb 16, 2025", type: "3rd alarm: commercial building", where: "Washington St.", units: ["E4", "E2", "E7", "SQ6", "L2", "L3", "R2"] }
+    ],
+    foot: "First-alarm companies, from Paterson Fire History's incident pages; streets only. On a live site this table shows the latest calls, fed from dispatch."
+  },
+
+  join: {
+    title: "There's a coat with your name on it.",
+    text: "Paterson hires its firefighters through the New Jersey Civil Service Commission. They work in engine, ladder, rescue and EMS companies out of seven firehouses.",
+    coatLabel: "See it. Type your last name:",
+    coatDefault: "Your name",
+    cta: { label: "Ask a recruitment question", topic: "Becoming a firefighter" },
+    apply: {
+      button: "Tell us you're interested",
+      title: "Tell us you're interested",
+      text: "This lets the department's recruiters know you're coming. It is not an application: that goes through the Civil Service Commission.",
+      interests: ["I have applied for the Civil Service firefighter exam", "I have a date for the written exam", "Not yet: tell me when the next exam opens"],
+      submit: "Send it",
+      done: "Demo only: nothing was sent. On a live site this goes straight to the department's recruiters."
+    },
+    perks: ["A full-time career", "Fire, rescue, hazmat and EMS work", "A department with 211 years of history"],
+    steps: [
+      { title: "Apply for the exam", text: "File for the firefighter entrance exam with the New Jersey Civil Service Commission when it opens." },
+      { title: "Tell Paterson you're interested", text: "Send the interest form on this page so the department's recruiters know you." },
+      { title: "Watch your email", text: "The Commission emails test scheduling and results. Check its website for updates." },
+      { title: "Train at the academy", text: "Candidates hired from the list train at the fire academy, then join a company on one of the four tours." }
+    ],
+    rolesTitle: "Where a Paterson career can go",
+    roles: [
+      { label: "Firefighter", color: "#A8141C", title: "Engine and ladder companies", text: "Fire suppression, rescue and medical calls, in one of seven firehouses." },
+      { label: "Rescue", color: "#14161B", title: "Special operations", text: "Rescue 2, Squad 6, Urban Search and Rescue, hazardous materials and water rescue." },
+      { label: "EMS", color: "#1D4E89", title: "Emergency medical services", text: "The department's own ambulances, run from its firehouses." },
+      { label: "Officer", color: "#F4F4F0", title: "Fire officers", text: "Captain, Battalion Chief and Deputy Chief, by promotion." }
+    ],
+    faq: [
+      { q: "How do I apply?", a: "Through the New Jersey Civil Service Commission. The form on this page tells the department you're interested, but it does not apply for you." },
+      { q: "Where do I find out about the test?", a: "On the Civil Service Commission's site (nj.gov/csc). Test scheduling comes by email, and applicants are responsible for checking the Commission's website." },
+      { q: "What does a Paterson firefighter do?", a: "Fights fires, makes rescues and answers medical emergencies in a city of about 150,000 people, from seven firehouses." },
+      { q: "Are there special teams?", a: "Yes: Rescue 2, a full-time heavy rescue company; Squad 6, an engine company trained in technical rescue; Rescue 1, the Urban Search and Rescue truck; HazMat 1; and Marine 5 for the Passaic River." },
+      { q: "Who can answer my questions?", a: "Send a question with the form on this page, and the department's recruiters will answer." }
+    ]
+  },
+
+  apparatus: {
+    title: "The companies",
+    text: "Seven engine companies (one of them Squad 6), three ladder companies, two rescue companies and the department's own ambulances.",
+    fleet: "Also in the department: HazMat 1, Squad 6A (the high-water truck), Marine 5 for the Passaic River, the Field-Com mobile command post, the canteen unit and numbered spare engines and ladders.",
+    rigs: [
+      { type: "engine", code: "E", plate: "E1", photo: PFH + "published/2025-e1-ferrara-pumper-at-scene.jpg", name: "Engine companies", tab: "Engines", kind: "Engines 1, 2, 3, 4, 5 and 7, and Squad 6", text: "Ferrara pumpers now lead the fleet: Engine 2 (2019), Engine 3 (2020, with foam), Squad 6 (2022), and Engines 1 and 4 (in service January 2024).", specs: [["Newest", "Engine 1: a 2023 Ferrara heavy-duty side-mount, 1,500 gallons a minute, 500-gallon tank, in service January 11, 2024"], ["Before them", "Five Pierce Arrow XT 1,500-gallon pumpers, December 2015"], ["The first motor engine", "Engine 10's Howe, at 17th Avenue in 1910"]] },
+      { type: "tower", code: "L", plate: "L1", photo: PFH + "2026-october-15-l1-at-clifton-mutual-aid-1_orig.jpg", name: "Ladder companies", tab: "Ladders", kind: "Ladders 1, 2 and 3", text: "Ladder 1 at Madison Avenue, Ladder 2 at Northside and Ladder 3 at Riverside: search, ventilation, forcible entry and the aerials.", specs: [["Ladder 1", "Pierce Arrow XT 100-foot tower ladder, from the factory in December 2017"], ["Lately", "Ladder 1 on mutual aid at a third alarm in Clifton, October 15, 2026"], ["Truck 1 in 1890", "A Babcock truck carrying an 85-foot extension ladder"]] },
+      { type: "rescue", code: "R", plate: "R2", photo: PFH + "published/2026-september-r2-anniversary.jpg?1790079786", name: "Rescue 2", tab: "Rescue", kind: "Heavy rescue, full time since 2006", text: "Rescue 2 opened on September 18, 2006 and turned 20 this September. Blue and black are its colors.", specs: [["Truck", "Ferrara rescue, in service July 17, 2019"], ["Crew", "A captain and five firefighters on every shift"], ["Works with", "Rescue 1, Squad 6 and HazMat 1"]] },
+      { type: "rescue", code: "EMS", plate: "EMS6", photo: PFH + "ems-6-at-southside_orig.jpg", name: "EMS", tab: "EMS", kind: "The department's own ambulances", text: "Nine EMS units run from the firehouses, with EMS Headquarters (Car 9) at Madison Avenue.", specs: [["Units", "Nine"], ["Level", "Basic life support"], ["Started", "The ambulance division, under Chief Harold Kane (1960 to 1984)"]] },
+      { type: "tanker", code: "RAC", plate: "RAC", photo: PFH + "2026-october-15-mutual-aid-clifton-fire-rac-unit_orig.jpg", name: "Support units", tab: "Support", kind: "RAC Unit, Field-Com and Tender 1", text: "The RAC Unit handles rehab, accountability and communications at big fires, and fills air cylinders for Passaic County towns.", specs: [["Field-Com", "Mobile command post with a telescoping thermal camera"], ["Tender 1", "Formed in the August 2025 water crisis, with a loaned 3,000-gallon tender"], ["Fire Prevention", "A 2024 Ford F-150 inspection truck, paid for with fire-code penalties"]] }
+    ]
+  },
+
+  /* From Paterson Fire History's Special Operations and Southside pages. */
+  special: {
+    title: "Special operations",
+    text: "Rescue, hazardous materials and water rescue, run mostly from the Southside firehouse on Getty Avenue.",
+    facts: [
+      ["Rescue 2", "Full-time heavy rescue since September 18, 2006. In September 2025 Firefighter Ashley Sanchez became the first woman on the rescue unit."],
+      ["Rescue 1", "The Urban Search and Rescue truck since 2006, with the Metro USAR Strike Team of North Jersey departments. Paterson's first rescue company began on December 1, 1954."],
+      ["Squad 6", "Engine 6, a company since 1867, became Squad 6 in May 2022: an engine company cross-trained in technical rescue. It also runs Squad 6A, the high-water truck."],
+      ["HazMat 1", "In service since February 1, 2020, with Engine 3 at Lakeview. Paterson has been a county hazardous materials responder since 2016."],
+      ["Marine 5", "Water rescue on the Passaic River, from headquarters."]
+    ],
+    cta: { label: "Ask about special operations", topic: "General question" },
+    photos: [
+      { src: PFH + "2026-august-14-r1-at-passaic-county-fair-hollritt-photo_orig.jpg", alt: "Rescue 1 standing by at the Passaic County Fair on Garret Mountain", caption: "Rescue 1 at the county fair, August 2026. Todd Hollritt photo" },
+      { src: PFH + "squad-6-bombaro-june-4-photo-1_orig.jpg", alt: "Squad 6's Ferrara pumper at headquarters", caption: "Squad 6, June 2022. Ron Bombaro photo" },
+      { src: PFH + "2026-january-ice-storm-prep-1_orig.jpg", alt: "Paterson firefighters preparing for the January 2026 winter storm", caption: "Ready for the storm, January 24, 2026" }
+    ]
+  },
+
+  ems: {
+    title: "Emergency medical services",
+    text: "Paterson's ambulances belong to the fire department: nine EMS units, run from the firehouses.",
+    facts: [
+      ["EMS Headquarters", "Car 9, at the Madison Avenue firehouse, 850 Madison Ave."],
+      ["Ambulances", "EMS 1 and EMS 9 at Madison Avenue, EMS 2 at Hillcrest, EMS 3 at Lakeview, EMS 5 at Riverside, EMS 6 at Southside and EMS 7 at headquarters"],
+      ["Since", "The ambulance division began under Chief Harold Kane, 1960 to 1984"]
+    ],
+    cta: { label: "Ask about EMS", topic: "General question" }
+  },
+
+  officers: {
+    title: "Who leads the department",
+    text: "The Chief of Department and the deputy chiefs who command each tour, under the city's Public Safety Director.",
+    portraits: "initials",
+    chief: {
+      rank: "Chief of Department", name: "Alejandro Alicea",
+      portrait: "", uniform: "",
+      placeholder: "The chief's message to the city goes here, in his own words.",
+      facts: [["Chief of Department", "Since November 29, 2023"], ["A first", "Paterson's first Hispanic American fire chief"], ["Before that", "Assistant Chief from March 2023, the city's first Hispanic assistant chief; Acting Chief from August 1, 2023"], ["Years of service", "30 when he became chief"], ["From", "Grew up in Paterson"]]
+    },
+    line: [
+      { rank: "Deputy Chief", name: "Michael Hall", note: "Sworn in January 16, 2024, Paterson's first African-American deputy chief; a Paterson firefighter since 2001" },
+      { rank: "Deputy Chief", name: "Michael Cleenput", note: "Spoke for the department at the five-alarm chemical factory fire, April 2026" },
+      { rank: "Deputy Chief", name: "Jose Molina", note: "At the Market Street fifth alarm, April 2025" },
+      { rank: "Deputy Chief", name: "Jason Macones", note: "Captain of Engine 4 at Northside until 2019" },
+      { rank: "Public Safety Director", name: "Jerry Speziale", note: "The city's Public Safety Director" }
+    ],
+    captains: [],
+    admin: []
+  },
+
+  /* The Memorial Monument at Fire Headquarters. */
+  tribute: {
+    id: "remember",
+    photo: PFH + "monument-with-prince-added_orig.jpg",
+    alt: "The Paterson firefighters' Memorial Monument outside Fire Headquarters, with flags",
+    title: "We remember.",
+    text: "The Memorial Monument was dedicated at Post Office Plaza on March 12, 1941, three years to the day after five firefighters died at the Quackenbush warehouse. It moved to the Hillcrest firehouse in 1982 and to Fire Headquarters in 2016, where the department holds its memorial service every spring.",
+    caption: "After Captain Cornelius Prince's name was added, June 5, 2022. Vincent Zito photo"
+  },
+
+  /* Every name on the monument, from Paterson Fire History's Supreme Sacrifice page. */
+  roll: {
+    title: "The Supreme Sacrifice",
+    text: "Thirty-seven Paterson firefighters have died in the line of duty. Volunteers and call men were added to the monument as research found them.",
+    groups: [
+      { title: "The volunteers, 1865 to 1884", names: ["Firefighter Patrick Brophy, Washington Engine 3, 1865", "Firefighter James Johnson, Protection Engine 5, 1866", "Firefighter John Powers, Jackson Engine 4, 1876", "Firefighter Robert Gedney, Cataract Hose 2, 1884"] },
+      { title: "1891 to 1934", names: ["Firefighter James H. Moser, Engine 1, 1891", "Firefighter Richard Duffy, Truck 1, 1891", "Firefighter Christopher Murphy, Truck 3, 1893", "Firefighter John C. Lair, Engine 2, 1901", "Firefighter Harry Kelley, Engine 7, 1904", "Firefighter Daniel Leonard, Truck 3, 1906", "Captain William Cook, Chemical Engine 1, 1908", "Captain Cornelius Prince, Engine 12, 1923", "Captain Josiah Barton, Engine 8, 1928", "Firefighter Edward Tribe, Engine 4, 1928", "Engineer Marinus Baker, Engine 1, 1928", "Firefighter David Johnstone, Engine 8, 1931", "Firefighter John P. O'Neill, Engine 9, 1934", "Firefighter Allen Saal, Truck 3, 1934"] },
+      { title: "The Quackenbush warehouse, March 12, 1938", names: ["Deputy Chief James Sweeney", "Captain John Devenport, Engine 5", "Firefighter William Lynch, Engine 5", "Firefighter Matthew O'Neill, Engine 5", "Firefighter Louis Rodesky, Engine 5"] },
+      { title: "1938 to 2012", names: ["Firefighter Edward J. Moore, Engine 7, 1938", "Firefighter Charles A. McBennett, Engine 1, 1941", "Firefighter Leo A. Walsh, Truck 3, 1941", "Firefighter William Conklin, Engine 4, 1942", "Firefighter August Schneider, Engine 4, 1942", "Chief's Aide Walter Pitkethly, 2nd Battalion, 1950", "Chief's Aide Joseph F. Dow, 1951", "Captain Lester Reiche, Engine 3, 1961", "Captain Frank Mancinelli, Truck 3, 1973", "Captain Fred Armona, Engine 11, 1975", "Firefighter Thomas J. Calamita, Engine 2, 1978", "Firefighter John Nicosia, Engine 4, 1991", "Firefighter Walter Bitner, Engine 5, 1998", "Firefighter Scott Rogow, Rescue 2, 2012"] }
+    ],
+    foot: "Names, companies and years as Paterson Fire History gives them."
+  },
+
+  safety: {
+    title: "Most fires are preventable.",
+    seasonal: { label: "Heating season", text: "Keep anything that can burn at least three feet from space heaters and other heat sources, and plug heaters straight into the wall. Never run a generator, grill or other fuel-burning device indoors." },
+    items: [
+      { icon: "alarm", title: "Smoke alarms", text: "On every level, inside every bedroom and outside sleeping areas. Test them monthly, replace them every 10 years, and never disable one." },
+      { icon: "co", title: "Carbon monoxide", text: "CO alarms on every level and outside sleeping areas. If one sounds, get to fresh air and call 911." },
+      { icon: "door", title: "Two ways out", text: "Know two exits from every room and a meeting place outside. Practice twice a year, at different times of day." },
+      { icon: "burn", title: "In the kitchen", text: "Stay in the kitchen when you fry, grill or broil, and keep anything that burns away from the stove. No smoking in bed." },
+      { icon: "hydrant", title: "Fire extinguishers", text: "Only for a small, contained fire, once everyone is out and 911 has been called: Pull, Aim, Squeeze, Sweep." },
+      { icon: "check", title: "After a fire", text: "Get injuries treated, and check with the fire department before you go back inside." }
+    ],
+    cta: { label: "Ask a fire safety question", topic: "Fire safety question" }
+  },
+
+  /* From Paterson Fire History's headquarters page and the city code (Chapter on fire prevention). */
+  prevention: {
+    title: "Prevention and investigation",
+    text: "Behind the fire companies are the people who keep fires from starting and find out why they did, all at Fire Headquarters on McBride Avenue.",
+    facts: [
+      ["Fire Prevention Bureau", "The Fire Official and the inspectors, arson investigations and public education."],
+      ["Buildings with three or more apartments", "Owners register with the Bureau of Fire Prevention and pay a yearly fee set by city ordinance."],
+      ["False alarms", "The first three false fire alarms at a property in a calendar year bring a warning. From the fourth, there is a fee."],
+      ["Office of Emergency Management", "Also at headquarters, with the city's emergency operations center."]
+    ],
+    cta: { label: "Ask about the fire code", topic: "Fire code or inspections" }
+  },
+
+  community: {
+    title: "The department's family",
+    navLabel: "The department's family",
+    text: "Two centuries of Paterson firefighters, and the people who keep their story.",
+    facts: [
+      ["Paterson Fire History", "Retired members and friends keep the record of every company, firehouse, chief and big fire since 1815, at patersonfirehistory.com."],
+      ["Paterson Fire Association", "The firefighters' association (the FMBA until 1993), whose annual ball books go back to 1909."],
+      ["Bronze Heat", "The local chapter of Black firefighters, started by Henry Harris, the department's first Black firefighter."],
+      ["The Honor Guard", "Leads the procession at the annual memorial service."]
+    ],
+    cta: { label: "Share a photo or a story", topic: "Paterson fire history" }
+  },
+
+  /* Sponsors. A PROPOSAL with invented businesses: a city department's sponsorships need the
+     approval of the city's attorneys before anything like this goes live. */
+  partners: {
+    title: "Local businesses could back Paterson's firefighters.",
+    text: "Partners could sponsor fire-safety outreach and recruiting, and see exactly what they got for it.",
+    disclosure: "A proposal: these businesses are invented, and no partner program is in place. A city department's sponsorships need the approval of the city's attorneys first. A listing here would not be an endorsement by the {company}.",
+    rotateSeconds: 7,
+    utm: { source: "patersonfire", medium: "partner" },
+    tiers: [
+      { name: "Engine partner", price: "$2,500 a year", items: ["Banner on the home page, shared among three partners", "Logo on the partner wall", "Named on a fire-safety campaign", "A thank-you post every quarter"] },
+      { name: "Truck partner", price: "$1,000 a year", items: ["Logo on the partner wall", "Named on a fire-safety campaign", "One thank-you post"] },
+      { name: "Hose partner", price: "$350 a year", items: ["Name on the partner wall"] }
+    ],
+    cta: { label: "Ask about partnering", topic: "Community partnership" },
+    report: {
+      button: "See a sample partner report", kicker: "Partner report", month: "November 2026",
+      note: "Invented businesses and invented figures, to show what each partner would receive.",
+      views: { Engine: 7000, Truck: 3000, Hose: 1500 }, events: "2",
+      allTitle: "Every partner this month",
+      foot: "Each partner gets its own report by email on the first of the month."
+    },
+    top: [
+      { id: "example-hardware", active: true, name: "Example Hardware", mark: ["Example", "Hardware"], headline: "A free smoke alarm check for every customer this month", sub: "Proud partner of Paterson fire safety.", cta: "See the partner program", url: "#partners", theme: { from: "#14161B", to: "#3A3D42", accent: "#FFD21F" } },
+      { id: "example-bank", active: true, name: "Example Bank", mark: ["Example", "Bank"], headline: "Backing the next class of Paterson firefighters", sub: "Proud partner of Paterson fire safety.", cta: "See the partner program", url: "#partners", theme: { from: "#10233F", to: "#1F4E8C", accent: "#FFFFFF" } },
+      { id: "example-market", active: true, name: "Example Market", mark: ["Example", "Market"], headline: "Fire Prevention Week starts at our checkout", sub: "Proud partner of Paterson fire safety.", cta: "See the partner program", url: "#partners", theme: { from: "#12372A", to: "#1F6B4C", accent: "#F2C14E" } }
+    ],
+    wallTitle: "What the partner wall would look like",
+    wall: [
+      { name: "Example Hardware", tier: "Engine" }, { name: "Example Bank", tier: "Engine" }, { name: "Example Market", tier: "Engine" },
+      { name: "Example Insurance", tier: "Truck" }, { name: "Example Auto Body", tier: "Truck" }, { name: "Example Bakery", tier: "Truck" },
+      { name: "Example Pizza", tier: "Hose" }, { name: "Example Dental", tier: "Hose" }, { name: "Example Heating & Air", tier: "Hose" }
+    ]
+  },
+
+  /* All load from Paterson Fire History; each photographer is credited in the caption. */
+  gallery: {
+    title: "Paterson firefighters",
+    items: [
+      { src: PFH + "published/2025-e1-ferrara-pumper-at-scene.jpg", alt: "Engine 1's Ferrara pumper at a fire scene, 2025", caption: "Engine 1 at work, 2025. Ron Bombaro photo" },
+      { src: PFH + "2025-february-16-washington-street-13-l3_orig.jpg", alt: "Ladder 3 at the Washington Street third alarm, February 2025", caption: "Ladder 3, Washington Street, February 2025. BTF photo" },
+      { src: PFH + "published/2026-september-r2-anniversary.jpg?1790079786", alt: "Rescue 2 marking its 20th anniversary, September 2026", caption: "Rescue 2 turns 20, September 18, 2026" },
+      { src: PFH + "engine-7-hollritt-photo-2_orig.jpg", alt: "Engine 7 standing by at Garret Mountain during the Passaic County Fair", caption: "Engine 7 at Garret Mountain, August 2026. Todd Hollritt photo" },
+      { src: PFH + "2024-february-1-broadway-e1-ferrara_orig.jpg", alt: "Engine 1's new Ferrara at its first second alarm, on Broadway", caption: "Engine 1's first second alarm, February 1, 2024. BTF photo" },
+      { src: PFH + "2026-may-8-southside-with-rescue-truck-hollritt-photo-1_orig.jpg", alt: "The rescue trucks at the Southside firehouse", caption: "Southside, May 2026. Todd Hollritt photo" },
+      { src: PFH + "published/sanchez-ashley-with-mayor-sayegh-2025.jpg?1761826515", alt: "Firefighter Ashley Sanchez with Mayor Andre Sayegh", caption: "Firefighter Ashley Sanchez, the first woman on the rescue unit, with Mayor Sayegh, 2025" },
+      { src: PFH + "2025-august-tender-1-at-southside_orig.jpg", alt: "Tender 1 in the Southside garage, August 2025", caption: "Tender 1, during the August 2025 water crisis" },
+      { src: PFH + "2026-october-15-clifton-l1-at-mutual-aid-2_orig.jpg", alt: "Ladder 1 on mutual aid at a third alarm in Clifton", caption: "Ladder 1 in Clifton, October 15, 2026. Todd Hollritt photo" },
+      { src: PFH + "2024-memorial-service-btf-photo-2_orig.jpg", alt: "The Honor Guard leading the procession at the 2024 memorial service", caption: "The Honor Guard at the memorial service, 2024. BTF photo" },
+      { src: PFH + "2021-july-15-e9-at-monument_orig.jpg", alt: "The restored 1930 Engine 9 Ahrens-Fox beside the department's newest pumpers at the monument", caption: "The restored 1930 Engine 9 with the new Ferraras, July 2021. Vincent T. Marchese photo" },
+      { src: PFH + "fh-view-2_orig.jpg", alt: "Ladders 1 and 2 raised with an American flag at headquarters", caption: "Ladders 1 and 2 with the flag at headquarters" },
+      { src: PFH + "editor/2024-april-1st-res-news-e-4-at-falls.jpg?1711904208", alt: "Engine 4 at the Great Falls of the Passaic", caption: "Engine 4 at the Great Falls, April 2024 (1st Responder News)" },
+      { src: PFH + "2026-jan-13-grand-st-hollritt-photo-e4_orig.jpg", alt: "Engine 4 at a fire at Grand and Morris Streets, January 2026", caption: "Engine 4 on Grand Street, January 13, 2026. Todd Hollritt photo" },
+      { src: PFH + "2024-december-31-l2-at-historic-district_orig.jpg", alt: "Ladder 2 at the Mill Street fire in the Historic District", caption: "Ladder 2 in the Historic District, December 31, 2024" },
+      { src: PFH + "2022-august-30-van-houten-st-roof-evacuation_orig.jpg", alt: "Ladder 2 bringing a patient down from a roof on Van Houten Street", caption: "Ladder 2 brings a patient down from a roof, August 2022. Ron Bombaro photo" },
+      { src: PFH + "published/2025-july-e2-on-w-broadway.jpg?1753888233", alt: "Engine 2 at a building collapse on West Broadway", caption: "Engine 2 at a building collapse on West Broadway, July 2025. Ron Bombaro photo" },
+      { src: PFH + "2026-october-15-clifton-mutual-aid-1_orig.jpg", alt: "Engine 3 on mutual aid at a third alarm in Clifton", caption: "Engine 3 in Clifton, October 15, 2026. Todd Hollritt photo" },
+      { src: PFH + "2025-august-west-milford-water-tanker-mutual-aide-during-water-pressure-crisis-northside-fh_orig.jpg", alt: "A West Milford water tanker at the Northside firehouse during the August 2025 water crisis", caption: "West Milford's tanker at Northside in the August 2025 water crisis" },
+      { src: PFH + "2020-november-1st-res-news-e4-l1_orig.jpg", alt: "Engine 4 and Ladder 2 at the Northside firehouse", caption: "Engine 4 and Ladder 2 at Northside, 2020" }
+    ]
+  },
+
+  /* From Paterson Fire History: the overview, the volunteer history, the events pages, the Great
+     Fire of 1902 page and the list of paid chiefs. */
+  history: {
+    title: "Since 1815",
+    items: [
+      { year: "1815", title: "Passaic Engine Company No. 1", text: "Paterson's first fire company is organized on July 4, named for the river that powered the city's mills." },
+      { year: "1820s", title: "The volunteers", text: "Neptune Engine 2 (1820), Washington Engine 3 and Phoenix Engine 4 (1828), Protection Engine 5 (1832), Eagle Hook and Ladder 1 (1839). At their peak, nine engine, three truck and three hose companies." },
+      { year: "1865", title: "The first Supreme Sacrifice", text: "Firefighter Patrick Brophy of Washington Engine 3 dies on November 12 at the Allen, Reynolds & Company tobacco factory on Van Houten Street." },
+      { year: "1890", title: "Paid men", text: "On March 20 the volunteers give way to a call system: four permanent men in each of nine engine and three hook and ladder companies. 77 Highland Street becomes the first firehouse built for the paid department." },
+      { year: "1895", title: "Fully paid", text: "Paterson's fire department becomes fully paid." },
+      { year: "1902", title: "The Great Fire", text: "Just before midnight on February 8, fire breaks out in the trolley barns on Broadway. Driven by 50 mph winds it burns for 13 hours and destroys 459 buildings across 26 blocks, City Hall, five churches and the library among them. Help comes from Passaic, Newark, Jersey City and New York." },
+      { year: "1910", title: "The first motor engine", text: "Engine 10 opens at 198 17th Avenue on October 25 with a Howe motor fire engine. By 1920 the horses are gone." },
+      { year: "1912", title: "Chief Thomas Coyle", text: "The youngest chief in the department's history becomes its longest-serving: 34 years." },
+      { year: "1938", title: "The Quackenbush warehouse", text: "On March 12 a wall collapses at a four-alarm fire on Prospect Street and kills five firefighters, Deputy Chief James Sweeney among them." },
+      { year: "1941", title: "The Memorial Monument", text: "Dedicated at Post Office Plaza on March 12, three years after Quackenbush." },
+      { year: "1960s", title: "New firehouses", text: "Chief Harold Kane opens Lakeview and Riverside (1962), Southside (1964) and Hillcrest (1971), brings in snorkels and telesquirts, and starts the Squad and the ambulance division." },
+      { year: "1984", title: "The Alexander Hamilton Hotel", text: "On October 18, more than 100 people are rescued by aerial and portable ladders at a three-alarm hotel fire." },
+      { year: "2006", title: "Rescue 2", text: "A full-time heavy rescue company opens on September 18." },
+      { year: "2015", title: "200 years, and a new headquarters", text: "The department marks its bicentennial, and the $8.6 million headquarters at 300 McBride Avenue opens on April 20." },
+      { year: "2022", title: "Squad 6", text: "Engine 6, a company since 1867, becomes Squad 6, cross-trained in technical rescue." },
+      { year: "2023", title: "Chief Alejandro Alicea", text: "Sworn in on November 29, Paterson's first Hispanic American fire chief. In January 2024 Michael Hall becomes its first African-American deputy chief." },
+      { year: "2025", title: "The water crisis", text: "During August's water crisis the department forms a tender task force with mutual aid tankers and puts Engine 8 back in service." }
+    ],
+    photos: [
+      { src: PFH + "1902-city-hall-colorized.jpg", alt: "City Hall burning in the Great Fire of 1902, colorized", caption: "City Hall in the Great Fire of 1902. Colorized by Richard Walter" },
+      { src: PFH + "chief-john-stagg-1909-ball-book-colorized_orig.jpg", alt: "Chief John Stagg, colorized portrait", caption: "Chief John Stagg, 1891 to 1912, president of the International Association of Fire Chiefs" },
+      { src: PFH + "2497498.jpg", alt: "Engine 1's 1930 Ahrens-Fox pumper", caption: "Engine 1's 1930 Ahrens-Fox" },
+      { src: PFH + "5720442.jpg", alt: "Engine 5 at the Franklin Finishing fire, 1963", caption: "Engine 5 at Franklin Finishing, 1963: Captain Charles S. Walker, Henry Harris and Thomas Alala" },
+      { src: PFH + "neptune-2-gooseneck.jpg", alt: "Neptune Engine 2's gooseneck hand engine", caption: "Neptune Engine 2's gooseneck, from the volunteer years" },
+      { src: PFH + "apparatus.jpg", alt: "Liberty Engine 7's Amoskeag steam fire engine", caption: "Liberty Engine 7's Amoskeag steamer" },
+      { src: PFH + "1622961.jpg", alt: "The 1953 general alarm at a wire factory on 21st Avenue", caption: "General alarm at the 21st Avenue wire factory, 1953, with Engine 1's Captain Joseph Dayspring" },
+      { src: PFH + "7161314.jpg", alt: "The cover of the 1970 FMBA ball book, showing a rescue", caption: "The 1970 ball book: Chief's Aide Tom Watterson making a rescue" }
+    ],
+    chiefsTitle: "Chiefs of the paid department",
+    chiefs: [
+      ["David I. Turnbull", "1890, the last volunteer chief"], ["John Stagg", "1891 to 1912"], ["Thomas L. Coyle", "1912 to 1946"],
+      ["James J. Troy", "1946 to 1951"], ["G. Hobart Strathearn", "1952 to 1959"], ["Harold J. Kane", "1960 to 1984"],
+      ["William J. Comer", "1985 to 1990"], ["John A. Mauro", "1990 to 1996"], ["James Pasquariello", "1998 to 2004"],
+      ["Michael Postorino", "2005 to 2017"], ["Brian J. McDermott", "2018 to 2023"], ["Alejandro Alicea", "Since 2023"]
+    ]
+  },
+
+  contactForm: {
+    title: "Reach the department.",
+    stationLabel: "Headquarters",
+    topics: ["General question", "Becoming a firefighter", "Fire safety question", "Fire code or inspections", "Paterson fire history", "Community partnership"]
+  },
+
+  footer: {
+    builtBy: "",
+    status: "",
+    followTitle: "Elsewhere",
+    sample: "Website concept prepared for the Paterson Fire Department. This is not the department's official website. The firehouses, companies, chiefs, history and the names on the monument come from Paterson Fire History (patersonfirehistory.com), which is kept by retired members and friends of the department; the chief and deputy chiefs from news reports. Every photo loads from Paterson Fire History and belongs to the photographer credited. Anything tagged Sample is a placeholder."
+  }
+};

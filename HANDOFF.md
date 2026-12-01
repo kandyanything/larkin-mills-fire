@@ -1,6 +1,6 @@
 # Handoff notes: fire department websites
 
-Last updated November 27, 2026 (New Vernon added; Newark design 1 dark theme). Read this first in a new session. It covers every site, where the
+Last updated December 1, 2026 (Paterson added). Read this first in a new session. It covers every site, where the
 code is, how it is published, what is real and what is a placeholder, and what comes next.
 
 ---
@@ -11,7 +11,7 @@ code is, how it is published, what is real and what is a placeholder, and what c
 
 | Repo | What it holds |
 | --- | --- |
-| `kandyanything/larkin-mills-fire` | Larkin Mills sample (design 1 and design 2), the saved first version of design 2, both Pequannock concepts, both Newark concepts and both New Vernon concepts. **This file lives here.** |
+| `kandyanything/larkin-mills-fire` | Larkin Mills sample (design 1 and design 2), the saved first version of design 2, both Pequannock concepts, both Newark concepts, both New Vernon concepts and both Paterson concepts. **This file lives here.** |
 | `kandyanything/white-meadow-lake-fire-concept` | White Meadow Lake Fire Company 5 concept (design 1) |
 
 Branch `design-2-bay-doors-v1` in `larkin-mills-fire` keeps the first version of design 2.
@@ -72,10 +72,12 @@ listed in `.assetsignore`, so they are not published.
 | **Newark Fire Division**, design 1 | `newark-fire/design-1/` | https://larkin-mills-fire.kandyanything.workers.dev/newark-fire/design-1/ | 1 |
 | **New Vernon Volunteer Fire Department** (Harding Township), design 2 | `new-vernon-fire/` | https://larkin-mills-fire.kandyanything.workers.dev/new-vernon-fire/ | 2 |
 | **New Vernon Volunteer Fire Department**, design 1 | `new-vernon-fire/design-1/` | https://larkin-mills-fire.kandyanything.workers.dev/new-vernon-fire/design-1/ | 1 |
+| **Paterson Fire Department** (career city department), design 2 | `paterson-fire/` | https://larkin-mills-fire.kandyanything.workers.dev/paterson-fire/ | 2 |
+| **Paterson Fire Department**, design 1 | `paterson-fire/design-1/` | https://larkin-mills-fire.kandyanything.workers.dev/paterson-fire/design-1/ | 1 |
 
 Each design links to the other one from the bar at the top ("See design 1" / "See design 2").
 
-Last commits: `larkin-mills-fire` `1e6bfa4`, `white-meadow-lake-fire-concept` `de067ca`.
+Last commits: `larkin-mills-fire`: see `git log` (Paterson added Dec 1), `white-meadow-lake-fire-concept` `96f8b3a`.
 
 ---
 
@@ -94,7 +96,11 @@ and `data/site.js`. Code is copied per site, so a fix in one copy does not reach
 | Finding things | Grid of common requests | Search box that filters the requests |
 
 **Newest code for each design** (start new builds from these):
-- Newest of all: `new-vernon-fire/` and `new-vernon-fire/design-1/` (the Newark code plus: data
+- Newest of all: `paterson-fire/` and `paterson-fire/design-1/` (the New Vernon code plus: the firehouse
+  search hint from `stations.placeholder`, the footer's community link named by `community.navLabel`,
+  call numbers with commas, `id="help"` on design 1's finder, room kept for a tribute photo that
+  loads from elsewhere). A career city department should start here.
+- Before that: `new-vernon-fire/` and `new-vernon-fire/design-1/` (the Newark code plus: data
   blocks with `facts` placed by name become panels, panels with `photos`, `tribute`, `calls.side`,
   officer list hidden when only the chief is named, `lintel: "inside"`, six openings including
   windows). A volunteer company with a First Aid Squad or Auxiliary should start here.
@@ -242,6 +248,31 @@ and `data/site.js`. Code is copied per site, so a fix in one copy does not reach
 - Notes and questions for the department: `new-vernon-fire/README.md`. Checks: `tools/tests/nv_b.py`
   (design 2, 34 checks) and `tools/tests/nv1_b.py` (design 1, 18 checks).
 
+### Paterson Fire Department (concept, both designs)
+- A **career city department** (seven firehouses, four battalions, about 150,000 people in under
+  nine square miles; founded 1815, fully paid 1895). Volunteer parts are off, as for Newark. Join is
+  hiring through Civil Service (steps tagged Sample).
+- Source: **patersonfirehistory.com** ("Paterson Fire History"), a huge Weebly site kept by retired
+  members, not the department. Its firehouse pages list current occupants; its events, incident,
+  chiefs, Supreme Sacrifice, special operations and memorial pages hold the rest. Chief Alejandro
+  Alicea and the deputies come from news reports. Many of its page addresses are not linked as
+  full URLs: find them with WebSearch limited to patersonfirehistory.com, then WebFetch the result.
+- Real: the seven firehouses and units, five rig sheets, special operations and EMS panels, the 12
+  paid chiefs, a 17-entry history (Great Fire of 1902 with 459 buildings), the monument and all 37
+  names, six recent big fires (2025 and 2026), prevention facts from the city code, 45,223 calls
+  (2014, the latest published).
+- Pictures: **none stored**; 42 photos load from patersonfirehistory.com/uploads (photographers
+  credited in the captions) with the grey stand-in as fallback. A workspace cannot reach that host,
+  so they were never seen while building. The design 2 front is the **drawn** brick firehouse (six
+  doors); design 1 has a framed photo of Engine 1. The emblem is drawn ("PFD"), and the icons are
+  made from it.
+- Waiting on the owner: a rendering of a real Paterson firehouse (McBride Avenue headquarters) for
+  both tops, the patch artwork, the department's own social links, and copies of the photos if they
+  should be stored with the site. Confirm the non-emergency number (from a business listing).
+- Notes and questions for the department: `paterson-fire/README.md`. Checks: `tools/tests/pat_b.py`
+  (design 2, 26 checks) and `tools/tests/pat1_b.py` (design 1, 14 checks), both with the contrast
+  check (which now skips text hidden from screen readers, such as the big rig codes).
+
 ## 6. What comes next
 
 1. **Pequannock gets its own repo and address.** The owner creates an empty GitHub repo (suggested
@@ -300,3 +331,6 @@ and `data/site.js`. Code is copied per site, so a fix in one copy does not reach
 - New Vernon Volunteer Fire Department built on both designs (Nov 27): First Aid Squad and
   Auxiliary sections of their own, the 9/11 tribute photo, and a front whose windows open sections
   as well as its bay doors.
+- Paterson Fire Department built on both designs (Dec 1), from the Paterson Fire History site: seven
+  firehouses, special operations and EMS panels, the twelve paid chiefs, the Great Fire of 1902, the
+  monument and its 37 names behind a Remember door, on the drawn firehouse until a rendering comes.

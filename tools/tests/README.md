@@ -23,6 +23,8 @@ Clone to those paths, or change the paths at the top of each script.
 | `nv1_b.py` | New Vernon, design 1 (long page): 18 checks |
 | `nwk_b.py` | Newark, design 2 (five doors on the rendering): 41 checks, desktop and phone |
 | `nwk1_b.py` | Newark, design 1 (long page): 35 checks, the links between the two designs, and the dark theme (with `contrast_js.txt`, a text-contrast check) |
+| `pat_b.py` | Paterson, design 2 (six doors on the drawn firehouse): 26 checks, the links to design 1, text contrast, phone |
+| `pat1_b.py` | Paterson, design 1 (long page): 14 checks, text contrast |
 | `d2_b.py` | Larkin Mills design 2 (firehouse doors) |
 | `plus_b.py PORT TAG URL` | The shared extras (feed, year, Santa map, QR, tour, giving). `python3 plus_b.py 8765 d2 http://localhost:8765/design-2/index.html` |
 | `plus_t.py` | Older checks of the extras on design 1 |
@@ -33,5 +35,5 @@ Chrome is at `/usr/bin/google-chrome`. WebGL for the welcome needs the flags
 `--use-angle=swiftshader --enable-unsafe-swiftshader --ignore-gpu-blocklist`.
 
 Pictures that load from the Pequannock company's own site (static.wixstatic.com) or from
-newarkpublicsafety.org or images.squarespace-cdn.com (New Vernon), and the weather service (api.weather.gov), cannot be reached from the
+newarkpublicsafety.org or images.squarespace-cdn.com (New Vernon) or patersonfirehistory.com (Paterson), and the weather service (api.weather.gov), cannot be reached from the
 workspace; the scripts block or stub them.
