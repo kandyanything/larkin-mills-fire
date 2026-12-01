@@ -1121,3 +1121,5 @@ dialog.dlg-report { width: min(96vw, 780px); }
 .leader-line { color: var(--ink-2); }
 .leader-go { color: var(--accent); font-weight: 700; }
 @media (max-width: 760px) { .leaders-grid { grid-template-columns: 1fr; } }
+/* a photo sits in the same square frame as the initials tiles beside it */
+.people .person img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; object-position: 50% 15%; border-radius: 8px; }

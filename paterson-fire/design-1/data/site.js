@@ -426,7 +426,7 @@ window.SITE = {
     line: [
       { rank: "Deputy Chief", name: "Michael Hall", note: "Sworn in January 16, 2024, Paterson's first African-American deputy chief; a Paterson firefighter since 2001" },
       { rank: "Deputy Chief", name: "Michael Cleenput", note: "Spoke for the department at the five-alarm chemical factory fire, April 2026" },
-      { rank: "Deputy Chief", name: "Jose Molina", note: "At the Market Street fifth alarm, April 2025" },
+      { rank: "Deputy Chief", name: "Jose Molina", photo: "images/people/jose-molina.jpg", note: "At the Market Street fifth alarm, April 2025" },
       { rank: "Deputy Chief", name: "Jason Macones", note: "Captain of Engine 4 at Northside until 2019" },
       { rank: "Deputy Chief", name: "Orlando Rodriquez", note: "Named with the chief's deputies in 2025" },
       { rank: "Deputy Chief", name: "AJ Woods", note: "At the Blue Mass with the chief, May 2024" },
