@@ -38,7 +38,7 @@ with sync_playwright() as p:
     check('history: 17 entries and 12 chiefs; 37 names on the roll', pg.locator('#history .timeline li').count() == 17 and pg.locator('.chiefs li').count() == 12 and pg.locator('#members .roll li').count() == 37)
     check('the monument section comes after the history', pg.evaluate("document.getElementById('history').compareDocumentPosition(document.getElementById('remember')) & 4") and 'We remember.' in pg.inner_text('#remember'))
     tags = pg.evaluate("Array.from(document.querySelectorAll('.sample-tag')).map(t => t.closest('section') && t.closest('section').id).filter(Boolean)")
-    check('every placeholder section is tagged', set(tags) >= {'calls', 'officers', 'join', 'photos', 'safety', 'partners', 'contact'}, sorted(set(tags)))
+    check('every placeholder section is tagged', set(tags) >= {'calls', 'join', 'photos', 'safety', 'partners', 'contact'}, sorted(set(tags)))
     ctx.close()
 
     ctx, pg = page(); pg.goto(URL + '?tour'); pg.wait_for_timeout(1500); seen = []

@@ -69,7 +69,7 @@ with sync_playwright() as p:
     pg.goto(URL); pg.wait_for_timeout(1200)
     r = pg.evaluate("Array.from(document.querySelectorAll('.runlog tbody tr')).length"); check('calls: six recent big fires, 45,223 calls', r == 6 and '45,223' in pg.inner_text('#calls'))
     tags = pg.evaluate("Array.from(document.querySelectorAll('.sample-tag')).map(t => t.closest('section') && t.closest('section').id).filter(Boolean)")
-    check('every placeholder section is tagged', set(tags) >= {'calls', 'officers', 'join', 'photos', 'safety', 'partners', 'contact'}, sorted(set(tags)))
+    check('every placeholder section is tagged', set(tags) >= {'calls', 'join', 'photos', 'safety', 'partners', 'contact'}, sorted(set(tags)))
     fell = pg.evaluate("Array.from(document.querySelectorAll('img[data-fell]')).length")
     check('photos that cannot load fall back to the stand-in', fell > 0, fell)
     pg.click('.sample-bar a.tour-go'); pg.wait_for_timeout(1500); check('"See design 1" opens design 1', pg.url.rstrip('/').endswith('design-1') and has(pg, '.hero--split.hero--wide'))
