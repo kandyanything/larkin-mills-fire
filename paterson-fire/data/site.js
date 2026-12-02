@@ -75,7 +75,7 @@ window.SITE = {
     badgeNote: "Not the official site of the Paterson Fire Department.",
     sample: {
       calls: "45,223 calls is the department's 2014 total, the latest published. The breakdown by type is a placeholder. The big fires are real, from Paterson Fire History's incident pages.",
-      officers: "The deputy chiefs named in news reports and on Paterson Fire History. The department's full command staff and their photos go here.",
+      officers: "Deputy Chiefs Jose Castro and William Bucher are waiting for their photos.",
       chief: "His career and photos come from Paterson Fire History and the Paterson Firefighters Association. His own message to the city goes here.",
       mayor: "From the city's page for the mayor and news reports. His own words go here.",
       join: "New Jersey cities like Paterson hire firefighters through the Civil Service Commission. The steps and answers are a typical outline, to be confirmed with the department.",
@@ -440,8 +440,24 @@ window.SITE = {
 
   officers: {
     title: "Who leads the department",
-    text: "The deputy chiefs who command each tour, under Chief Alicea and the city's Public Safety Director.",
+    text: "Chief Alicea, the deputy chiefs who run each part of the department, and the four who command the tours.",
     portraits: "initials",
+    chart: {
+      chief: { rank: "Chief of Department", name: "Alejandro Alicea", photo: PFH + "alicea-alejandro-2024-oficial-photo_orig.jpg", href: "#chief" },
+      left: [
+        { rank: "Deputy Chief", name: "Jason Macones", role: "Executive Officer", photo: "images/people/jason-macones.jpg" },
+        { rank: "Deputy Chief", name: "Jose Molina", role: "Communications", photo: "images/people/jose-molina.jpg" },
+        { rank: "Deputy Chief", name: "Jose Castro", role: "Training and EMS" },
+        { rank: "Deputy Chief", name: "Ryan Shouldis", role: "Fire Bureau", photo: "images/people/ryan-shouldis.jpg" },
+        { rank: "Deputy Chief", name: "Santino Falcone", role: "Fleet and Facilities", photo: "images/people/santino-falcone.jpg" }
+      ],
+      right: [
+        { rank: "Deputy Chief", name: "Michael Hall", role: "Tour 1", photo: "images/people/michael-hall.jpg" },
+        { rank: "Deputy Chief", name: "William Bucher", role: "Tour 2" },
+        { rank: "Deputy Chief", name: "AJ Woods", role: "Tour 3", photo: "images/people/aj-woods.jpg" },
+        { rank: "Deputy Chief", name: "Michael Cleenput", role: "Tour 4", photo: "images/people/michael-cleenput.jpg" }
+      ]
+    },
     chief: {
       rank: "Chief of Department", name: "Alejandro Alicea",
       portrait: "", uniform: "",

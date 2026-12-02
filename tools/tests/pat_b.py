@@ -51,7 +51,7 @@ with sync_playwright() as p:
     check('Companies door: five rigs, special operations and EMS', bay(pg) == 'companies' and pg.locator('.sheet').count() == 5 and has(pg, '#special') and has(pg, '#ems'))
     go(pg, '#chief'); t = pg.inner_text('#chief')
     check("People: the chief's own page, his career ladder and eight photos", bay(pg) == 'people' and 'Alicea' in t and 'November 29, 2023' in t and pg.locator('#chief .profile-ladder li').count() == 7 and pg.locator('#chief .profile-photos img').count() == 8)
-    check('People: the deputies, the mayor and 20 photos', 'Michael Hall' in pg.inner_text('#officers') and pg.locator('#officers .chief').count() == 0 and 'Sayegh' in pg.inner_text('#mayor') and pg.get_attribute('#mayor .profile-pic img', 'src').endswith('mayor-sayegh.jpg') and pg.locator('#photos img').count() == 20)
+    check('People: the deputies, the mayor and 20 photos', pg.locator('#officers .org-row .org-box').count() == 9 and 'William Bucher' in pg.inner_text('#officers') and pg.locator('#officers .chief').count() == 0 and 'Sayegh' in pg.inner_text('#mayor') and pg.get_attribute('#mayor .profile-pic img', 'src').endswith('mayor-sayegh.jpg') and pg.locator('#photos img').count() == 20)
     go(pg, '#history')
     check('History: 17 entries, 12 chiefs, the Great Fire', bay(pg) == 'history' and pg.locator('#history .timeline li').count() == 17 and pg.locator('.chiefs li').count() == 12 and '459 buildings' in pg.inner_text('#history'))
     go(pg, '#remember'); t = pg.inner_text('.bay:not([hidden])')

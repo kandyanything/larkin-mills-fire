@@ -32,6 +32,16 @@ Each design is self-contained, with its own `data/site.js`. A change to the cont
 - Code (both designs): any data block with `profile: true` becomes such a page (`profile()` in
   `js/site.js`); `leaders()` draws the cards.
 
+## Leadership chart
+
+The leadership section is a chart (`officers.chart` in the data): Chief Alicea on top; below him in one row,
+five deputy chiefs on the left (Macones, Executive Officer; Molina, Communications; Castro, Training and EMS;
+Shouldis, Fire Bureau; Falcone, Fleet and Facilities), a gap under the chief, and the four tour commanders on
+the right (Hall, Tour 1; Bucher, Tour 2; Woods, Tour 3; Cleenput, Tour 4), as the owner laid it out. Photos
+are the owner's, in `images/people/`; Castro and Bucher show initials until theirs come. On a narrower
+screen the boxes wrap under the chief without the lines. (`officers.line` is kept but not shown while a
+chart is set.)
+
 ## Where the content comes from
 
 Paterson Fire History (patersonfirehistory.com), read December 1, 2026. It is kept by retired

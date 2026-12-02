@@ -1123,3 +1123,42 @@ dialog.dlg-report { width: min(96vw, 780px); }
 @media (max-width: 760px) { .leaders-grid { grid-template-columns: 1fr; } }
 /* a photo sits in the same square frame as the initials tiles beside it */
 .people .person img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; object-position: 50% 15%; border-radius: 8px; }
+
+/* ---- Leadership as a chart: the chief on top, the deputy chiefs in one row, a gap under the chief ---- */
+.org { --col: minmax(0, 1fr); --gapw: clamp(28px, 4vw, 64px); --cg: 12px; --drop: 26px; margin-top: clamp(28px, 4vw, 48px); }
+.org ol { margin: 0; padding: 0; list-style: none; }
+.org-top, .org-row { display: grid; grid-template-columns: repeat(var(--l), var(--col)) var(--gapw) repeat(var(--r), var(--col)); column-gap: var(--cg); }
+.org-top .org-box { grid-column: calc(var(--l) + 1); justify-self: center; width: clamp(180px, 16vw, 220px); }
+.org .org-row { margin-top: calc(var(--drop) * 2); }
+.org-box { position: relative; display: grid; align-content: start; gap: 2px; padding: 10px 10px 14px; border: 1px solid var(--line); border-radius: 6px; background: var(--white); text-align: center; box-shadow: 0 8px 20px rgba(0, 0, 0, .06); }
+.org-box a { display: grid; gap: 2px; color: inherit; text-decoration: none; }
+.org-pic { display: block; aspect-ratio: 1; margin-bottom: 8px; overflow: hidden; border-radius: 4px; background: #1d2026; }
+.org-pic img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; }
+.org-mono { display: grid; place-items: center; width: 100%; height: 100%; color: var(--gold); font: 400 clamp(1.6rem, 2.6vw, 2.4rem)/1 var(--display); }
+.org-pic--empty { border: 2px dashed var(--line); background: transparent; }
+.org-rank { color: var(--accent); font-weight: 800; font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; }
+.org-box strong { font-size: 1rem; line-height: 1.2; }
+.org-role { color: var(--ink-2); font-size: .875rem; line-height: 1.3; }
+.org-box--empty { border-style: dashed; background: transparent; box-shadow: none; }
+.org-box--empty strong { color: var(--ink-2); font-weight: 600; }
+.org-box--chief { border: 2px solid var(--accent); box-shadow: 0 14px 34px rgba(0, 0, 0, .14); }
+.org-box--chief .org-rank { font-size: .8125rem; }
+.org-box--chief strong { font-size: 1.2rem; }
+/* the lines: down from the chief, across the row, down into each box */
+.org-box--chief::after { content: ""; position: absolute; left: 50%; top: 100%; height: var(--drop); border-left: 2px solid var(--ink); }
+.org-row > li::before { content: ""; position: absolute; top: calc(var(--drop) * -1); left: calc(var(--cg) / -2); right: calc(var(--cg) / -2); border-top: 2px solid var(--ink); }
+.org-row > .org-first::before { left: 50%; }
+.org-row > .org-last::before { right: 50%; }
+.org-row > .org-box::after { content: ""; position: absolute; left: 50%; top: calc(var(--drop) * -1); height: var(--drop); border-left: 2px solid var(--ink); }
+.org-gap { position: relative; }
+@media (max-width: 980px) {
+  .org-top, .org-row { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 14px; }
+  .org-top .org-box { grid-column: 2; width: auto; }
+  .org .org-row { margin-top: 14px; }
+  .org-gap { display: none; }
+  .org-box--chief::after, .org-row > li::before, .org-row > .org-box::after { display: none; }
+}
+@media (max-width: 560px) {
+  .org-top, .org-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .org-top .org-box { grid-column: 1 / -1; justify-self: center; width: 60%; }
+}

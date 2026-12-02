@@ -282,8 +282,23 @@
       (c.facts && c.facts.length ? '<dl class="chief-facts">' + c.facts.map(function (f) { return '<div><dt>' + esc(f[0]) + '</dt><dd>' + esc(f[1]) + '</dd></div>'; }).join('') + '</dl>' : '') + '</div>' +
       (both ? uni : '') + '</article>';
   }
+  /* The chief at the top and the deputy chiefs in one row beneath him (S.officers.chart): `left` and `right`
+     sit either side of a gap under the chief. A box with `placeholder` holds a place until the name comes. */
+  function orgBox(p, cls) {
+    if (p.placeholder) return '<li class="org-box org-box--empty' + (cls || '') + '"><span class="org-pic org-pic--empty" aria-hidden="true"></span><span class="org-rank">' + esc(p.rank || 'Deputy Chief') + '</span><strong>' + esc(p.placeholder) + '</strong></li>';
+    var pic = p.photo ? '<img src="' + esc(p.photo) + '" alt="' + esc(p.rank + ' ' + p.name) + '" loading="lazy">' : '<span class="org-mono" aria-hidden="true">' + esc(inits(p.name)) + '</span>';
+    var inner = '<span class="org-pic">' + pic + '</span><span class="org-rank">' + esc(p.rank) + '</span><strong>' + esc(p.name) + '</strong>' + (p.role ? '<span class="org-role">' + esc(p.role) + '</span>' : '');
+    return '<li class="org-box' + (cls || '') + '">' + (p.href ? '<a href="' + esc(p.href) + '">' + inner + '</a>' : inner) + '</li>';
+  }
+  function orgChart(c) {
+    var L = c.left || [], R = c.right || [];
+    return '<div class="org" style="--l:' + L.length + ';--r:' + R.length + '"><ol class="org-top">' + orgBox(c.chief, ' org-box--chief') + '</ol>' +
+      '<ol class="org-row">' + L.map(function (p, i) { return orgBox(p, ' org-l' + (i === 0 ? ' org-first' : '')); }).join('') +
+      '<li class="org-gap" aria-hidden="true"></li>' + R.map(function (p, i) { return orgBox(p, ' org-r' + (i === R.length - 1 ? ' org-last' : '')); }).join('') + '</ol></div>';
+  }
   function officers() {
     var o = S.officers;
+    if (o.chart) return '<section class="band band--concrete" id="officers" aria-labelledby="off-h"><div class="wrap"><div class="head"><h2 id="off-h">' + esc(o.title) + '</h2><p class="lede">' + esc(o.text) + '</p></div>' + orgChart(o.chart) + '</div></section>';
     return '<section class="band band--concrete" id="officers" aria-labelledby="off-h"><div class="wrap"><div class="head"><h2 id="off-h">' + esc(o.title) + '</h2><p class="lede">' + esc(o.text) + '</p></div>' +
       (S.chiefPage ? '' : chief(o.chief)) +
       (o.line.length ? '<ul class="people">' + o.line.map(person).join('') + '</ul>' : '') +
