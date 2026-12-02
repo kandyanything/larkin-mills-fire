@@ -75,7 +75,6 @@ window.SITE = {
     badgeNote: "Not the official site of the Paterson Fire Department.",
     sample: {
       calls: "45,223 calls is the department's 2014 total, the latest published. The breakdown by type is a placeholder. The big fires are real, from Paterson Fire History's incident pages.",
-      officers: "Deputy Chief William Bucher is waiting for his photo.",
       chief: "His career and photos come from Paterson Fire History and the Paterson Firefighters Association. His own message to the city goes here.",
       mayor: "From the city's page for the mayor and news reports. His own words go here.",
       join: "New Jersey cities like Paterson hire firefighters through the Civil Service Commission. The steps and answers are a typical outline, to be confirmed with the department.",
@@ -205,7 +204,7 @@ window.SITE = {
     ],
     officesTitle: "Headquarters and offices",
     offices: [
-      ["Fire Headquarters", "300 McBride Ave.: the Chief of Department, the tour commanders and Battalion 4"],
+      ["Fire Headquarters", "300 McBride Ave.: the Chief, the tour commanders and Battalion 4"],
       ["Fire Prevention Bureau", "At headquarters: inspections, arson investigations, public education"],
       ["Office of Emergency Management", "At headquarters, with the emergency operations center"],
       ["EMS Headquarters", "850 Madison Ave. (Car 9), with the apparatus repair shop"],
@@ -332,13 +331,13 @@ window.SITE = {
   chiefPage: {
     profile: true,
     id: "chief",
-    kicker: "Chief of Department",
+    kicker: "Chief",
     name: "Alejandro \u201cAlex\u201d Alicea",
-    title: "Paterson's 12th Chief of Department, sworn in November 29, 2023",
-    lead: "Born and educated in Paterson, he joined the department as a civilian EMT in 1995 and rose through every rank to lead it: the first Hispanic Chief of Department in the history of the paid Paterson Fire Department.",
+    title: "Paterson's 12th Chief, sworn in November 29, 2023",
+    lead: "Born and educated in Paterson, he joined the department as a civilian EMT in 1995 and rose through every rank to lead it: the first Hispanic Chief in the history of the paid Paterson Fire Department.",
     portrait: PFH + "alicea-alejandro-2024-oficial-photo_orig.jpg",
     portraitAlt: "Chief Alejandro Alicea, official photo, 2024",
-    badges: ["First Hispanic Chief of Department", "Born and educated in Paterson", "Military veteran", "With the department since 1995"],
+    badges: ["First Hispanic Chief", "Born and educated in Paterson", "Military veteran", "With the department since 1995"],
     note: "The Paterson Firefighters Association calls him \u201ca charismatic leader\u201d: humble and quick with a laugh day to day, focused and determined when the work has to get done.",
     placeholder: "The chief's own message to the city goes here, in his words.",
     ladderTitle: "From the ambulance to the chief's office",
@@ -349,7 +348,7 @@ window.SITE = {
       { year: "2018", title: "Battalion Chief", text: "June 21" },
       { year: "2020", title: "Deputy Chief", text: "July 2. Training Chief, then Chief of Operations" },
       { year: "2023", title: "Assistant Chief", text: "March 28, the department's 26th. Acting Chief from August 1" },
-      { year: "2023", title: "Chief of Department", text: "Sworn in November 29 at headquarters" }
+      { year: "2023", title: "Chief", text: "Sworn in November 29 at headquarters" }
     ],
     galleries: [
       { title: "Sworn in at headquarters, November 29, 2023", photos: [
@@ -415,7 +414,7 @@ window.SITE = {
     text: "Chief Alicea, the deputy chiefs who run each part of the department, and the four who command the tours.",
     portraits: "initials",
     chart: {
-      chief: { rank: "Chief of Department", name: "Alejandro Alicea", photo: PFH + "alicea-alejandro-2024-oficial-photo_orig.jpg", href: "#chief" },
+      chief: { rank: "Chief", name: "Alejandro Alicea", photo: PFH + "alicea-alejandro-2024-oficial-photo_orig.jpg", href: "#chief" },
       left: [
         { rank: "Deputy Chief", name: "Jason Macones", role: "Executive Officer", photo: "images/people/jason-macones.jpg" },
         { rank: "Deputy Chief", name: "Jose Molina", role: "Communications", photo: "images/people/jose-molina.jpg" },
@@ -425,16 +424,16 @@ window.SITE = {
       ],
       right: [
         { rank: "Deputy Chief", name: "Michael Hall", role: "Tour 1", photo: "images/people/michael-hall.jpg" },
-        { rank: "Deputy Chief", name: "William Bucher", role: "Tour 2" },
+        { rank: "Deputy Chief", name: "William Bucher", role: "Tour 2", photo: "images/people/william-bucher.jpg" },
         { rank: "Deputy Chief", name: "AJ Woods", role: "Tour 3", photo: "images/people/aj-woods.jpg" },
         { rank: "Deputy Chief", name: "Michael Cleenput", role: "Tour 4", photo: "images/people/michael-cleenput.jpg" }
       ]
     },
     chief: {
-      rank: "Chief of Department", name: "Alejandro Alicea",
+      rank: "Chief", name: "Alejandro Alicea",
       portrait: "", uniform: "",
       placeholder: "The chief's message to the city goes here, in his own words.",
-      facts: [["Chief of Department", "Since November 29, 2023, the 12th of the career department"], ["A first", "The department's first chief of Hispanic descent"], ["Before that", "Assistant Chief from March 28, 2023; Acting Chief from August 2023"], ["With the department", "Since 1995"], ["From", "Born and educated in Paterson"]]
+      facts: [["Chief", "Since November 29, 2023, the 12th of the career department"], ["A first", "The department's first chief of Hispanic descent"], ["Before that", "Assistant Chief from March 28, 2023; Acting Chief from August 2023"], ["With the department", "Since 1995"], ["From", "Born and educated in Paterson"]]
     },
     line: [
       { rank: "Deputy Chief", name: "Michael Hall", photo: "images/people/michael-hall.jpg", note: "Sworn in January 16, 2024, Paterson's first African-American deputy chief; a Paterson firefighter since 2001" },

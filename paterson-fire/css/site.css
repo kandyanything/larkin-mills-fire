@@ -1176,3 +1176,6 @@ dialog.dlg-report { width: min(96vw, 780px); }
   .org-top, .org-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .org-top .org-box { grid-column: 1 / -1; justify-self: center; width: 60%; }
 }
+
+/* keep a long role or name inside its box */
+.org-role, .org-box strong { hyphens: auto; }
