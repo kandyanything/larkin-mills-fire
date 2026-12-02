@@ -75,7 +75,7 @@ window.SITE = {
     badgeNote: "Not the official site of the Paterson Fire Department.",
     sample: {
       calls: "45,223 calls is the department's 2014 total, the latest published. The breakdown by type is a placeholder. The big fires are real, from Paterson Fire History's incident pages.",
-      officers: "Deputy Chiefs Jose Castro and William Bucher are waiting for their photos.",
+      officers: "Deputy Chief William Bucher is waiting for his photo.",
       chief: "His career and photos come from Paterson Fire History and the Paterson Firefighters Association. His own message to the city goes here.",
       mayor: "From the city's page for the mayor and news reports. His own words go here.",
       join: "New Jersey cities like Paterson hire firefighters through the Civil Service Commission. The steps and answers are a typical outline, to be confirmed with the department.",
@@ -419,7 +419,7 @@ window.SITE = {
       left: [
         { rank: "Deputy Chief", name: "Jason Macones", role: "Executive Officer", photo: "images/people/jason-macones.jpg" },
         { rank: "Deputy Chief", name: "Jose Molina", role: "Communications", photo: "images/people/jose-molina.jpg" },
-        { rank: "Deputy Chief", name: "Jose Castro", role: "Training and EMS" },
+        { rank: "Deputy Chief", name: "Jose Castro", role: "Training and EMS", photo: "images/people/jose-castro.jpg" },
         { rank: "Deputy Chief", name: "Ryan Shouldis", role: "Fire Bureau", photo: "images/people/ryan-shouldis.jpg" },
         { rank: "Deputy Chief", name: "Santino Falcone", role: "Fleet and Facilities", photo: "images/people/santino-falcone.jpg" }
       ],

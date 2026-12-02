@@ -38,7 +38,7 @@ The leadership section is a chart (`officers.chart` in the data): Chief Alicea o
 five deputy chiefs on the left (Macones, Executive Officer; Molina, Communications; Castro, Training and EMS;
 Shouldis, Fire Bureau; Falcone, Fleet and Facilities), a gap under the chief, and the four tour commanders on
 the right (Hall, Tour 1; Bucher, Tour 2; Woods, Tour 3; Cleenput, Tour 4), as the owner laid it out. Photos
-are the owner's, in `images/people/`; Castro and Bucher show initials until theirs come. On a narrower
+are the owner's, in `images/people/`; Bucher shows his initials until his comes. On a narrower
 screen the boxes wrap under the chief without the lines. (`officers.line` is kept but not shown while a
 chart is set.)
 
