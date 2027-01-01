@@ -134,6 +134,7 @@
   }
   /* the row of small doors across the top of every bay */
   function bayNav(id) {
+    if (/^house-/.test(id)) id = 'firehouses';
     return '<nav class="bay-nav" aria-label="Bays"><div class="wrap"><a class="bay-home" href="#top">' + emblem() + '<span>Front of the house</span></a><ul>' +
       S.front.doors.map(function (d, i) { return '<li><a href="' + esc(d.href) + '"' + (d.bay === id ? ' aria-current="page"' : '') + '><i aria-hidden="true"><b>' + (i + 1) + '</b></i><span>' + esc(d.label) + '</span></a></li>'; }).join('') +
       (S.front.doors.some(function (d) { return d.bay === 'join'; }) ? '' : '<li><a class="bay-plain" href="#join"' + (id === 'join' ? ' aria-current="page"' : '') + '><span>Join</span></a></li>') + '</ul></div></nav>';
@@ -200,7 +201,7 @@
       '<label class="finder-box sta-find" for="sta-q">' + FIND + '<span class="vh">Find a firehouse by street, neighborhood or company</span><input id="sta-q" type="search" autocomplete="off" placeholder="' + esc(st.placeholder || 'Try a street, a neighborhood or a company') + '"></label>' +
       '<ul class="sta-list">' + st.items.map(function (x) {
         return '<li class="sta' + (x.photo ? ' sta--photo' : '') + '" data-sta="' + esc((x.name + ' ' + x.address + ' ' + x.area + ' ' + x.units.join(' ')).toLowerCase()) + '">' +
-          (x.photo ? '<img class="sta-img" src="' + esc(x.photo) + '" alt="' + esc(x.photoAlt || x.name) + '" loading="lazy">' : '') + '<p class="sta-units">' + plates(x.units) + '</p><h3>' + esc(x.name) + '</h3><p class="sta-addr">' + esc(x.address) + '</p><p class="sta-area">' + I('pin') + esc(x.area) + '</p></li>';
+          (x.photo ? '<img class="sta-img" src="' + esc(x.photo) + '" alt="' + esc(x.photoAlt || x.name) + '" loading="lazy">' : '') + '<p class="sta-units">' + plates(x.units) + '</p><h3>' + (x.page ? '<a class="sta-go" href="#house-' + esc(x.page) + '">' + esc(x.name) + '</a>' : esc(x.name)) + '</h3><p class="sta-addr">' + esc(x.address) + '</p><p class="sta-area">' + I('pin') + esc(x.area) + '</p>' + (x.page ? '<p class="sta-more" aria-hidden="true">' + esc(st.more || 'Visit the firehouse') + ' \u2192</p>' : '') + '</li>';
       }).join('') + '</ul><p class="finder-none sta-none" hidden>No firehouse matches that. Try a neighborhood or a street name.</p>' +
       (st.offices && st.offices.length ? '<h3 class="people-sub">' + esc(st.officesTitle || 'Offices') + '</h3><ul class="captains sta-offices">' + st.offices.map(function (o) { return '<li><strong>' + esc(o[0]) + '</strong><span>' + esc(o[1]) + '</span></li>'; }).join('') + '</ul>' : '') +
       (st.foot ? '<p class="roll-foot">' + esc(st.foot) + '</p>' : '') + '</div></section>';
@@ -438,6 +439,68 @@
         return '<li><figure><img src="' + esc(g.src) + '" alt="' + esc(g.alt || g.caption || '') + '" loading="lazy">' + (g.caption ? '<figcaption>' + esc(g.caption) + '</figcaption>' : '') + '</figure></li>'; }).join('') + '</ul>'; }).join('') +
       (x.credit ? '<p class="profile-credit">' + esc(x.credit) + '</p>' : '') + '</div></section>';
   }
+  /* ---------- a firehouse's own page (S.houses) ----------
+     The house, its companies and its story, built from what is already known, with plainly
+     marked frames for the videos, interviews and photos its crews will add. Each house gets a
+     bay of its own (no door on the front); its card in the Firehouses bay opens it. */
+  var CAM = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.6"/></svg>';
+  var PLAY = '<svg class="hs-play" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="rgba(14,15,17,.72)" stroke="#fff" stroke-width="2"/><path d="M26 20v24l19-12z" fill="#fff"/></svg>';
+  function hsPhotos(list, cls) {
+    return '<ul class="hs-photos' + (cls ? ' ' + cls : '') + '">' + list.map(function (g) {
+      return '<li><figure>' + (g.src ? '<img src="' + esc(g.src) + '" alt="' + esc(g.alt || g.caption || '') + '" loading="lazy">' : '<span class="hs-coming" aria-hidden="true">' + CAM + '</span>') +
+        (g.caption ? '<figcaption>' + (g.src ? '' : '<b class="hs-flag">Photo coming</b> ') + esc(g.caption) + '</figcaption>' : '') + '</figure></li>'; }).join('') + '</ul>';
+  }
+  function hsVideo(v) {
+    return '<figure class="hs-video"><div class="hs-frame">' + (v.poster ? '<img src="' + esc(v.poster) + '" alt="" loading="lazy">' : '') + PLAY +
+      '<span class="hs-flag hs-flag--on">' + esc(v.flag || 'Video coming') + '</span></div>' +
+      (v.caption ? '<figcaption>' + esc(v.caption) + '</figcaption>' : '') + '</figure>';
+  }
+  function hsTodo(t) { return t ? '<p class="hs-todo"><b>To gather</b> ' + esc(t) + '</p>' : ''; }
+  function hsSignature(s) {
+    var top = '<p class="hs-sig-kicker">' + esc(s.kicker || 'Only at this house') + '</p><h3 class="hs-sig-h">' + esc(s.title) + '</h3>' + (s.text ? '<p class="hs-sig-text">' + esc(s.text) + '</p>' : '');
+    var side = '';
+    if (s.points) side += '<ul class="hs-points">' + s.points.map(function (p) { return '<li><strong>' + esc(p[0]) + '</strong><span>' + esc(p[1]) + '</span></li>'; }).join('') + '</ul>';
+    if (s.outline) side += '<div class="hs-outline"><p class="hs-outline-h">' + esc(s.outline.title) + '</p><ol>' + s.outline.items.map(function (q) { return '<li>' + esc(q) + '</li>'; }).join('') + '</ol></div>';
+    var body = '';
+    if (s.kind === 'video') body = '<div class="hs-sig-grid"><div>' + hsVideo(s.video) + '</div><div>' + top + side + hsTodo(s.todo) + '</div></div>';
+    else if (s.kind === 'videos') body = '<div class="hs-sig-wide">' + top + hsTodo(s.todo) + '</div><ul class="hs-videos">' + s.videos.map(function (v) { return '<li>' + hsVideo(v) + '</li>'; }).join('') + '</ul>';
+    else if (s.kind === 'patch') body = '<div class="hs-sig-grid hs-sig-grid--patch"><figure class="hs-patch"><img src="' + esc(s.patch.src) + '" alt="' + esc(s.patch.alt) + '" loading="lazy"><figcaption>' + esc(s.patch.caption) + '</figcaption></figure><div>' + top + side + hsTodo(s.todo) + '</div></div>' +
+      (s.rigs ? '<h4 class="hs-sub">' + esc(s.rigs.title) + '</h4><ol class="hs-rigs">' + s.rigs.items.map(function (r) { return '<li><figure><img src="' + esc(r.src) + '" alt="' + esc(r.alt) + '" loading="lazy"><figcaption><b>' + esc(r.year) + '</b>' + esc(r.caption) + '</figcaption></figure></li>'; }).join('') + '</ol>' : '');
+    else if (s.kind === 'dispatch') {
+      var d = s.dispatch;
+      body = '<div class="hs-sig-wide">' + top + '</div><div class="hs-move">' +
+        d.places.map(function (p, i) { return (i ? '<span class="hs-arrow" aria-hidden="true">\u2192</span>' : '') + '<div class="hs-place' + (i ? ' hs-place--next' : '') + '"><p class="hs-place-k">' + esc(p.when) + '</p><p class="hs-place-a">' + esc(p.address) + '</p><p class="hs-place-t">' + esc(p.text) + '</p></div>'; }).join('') + '</div>' +
+        '<h4 class="hs-sub">' + esc(d.progressTitle) + '</h4><ol class="hs-steps">' + d.steps.map(function (st) { return '<li><b>' + esc(st[0]) + '</b><span>' + esc(st[1]) + '</span></li>'; }).join('') + '</ol>' + hsTodo(d.progressTodo) +
+        '<div class="hs-news"><div class="hs-news-mast"><p class="hs-news-k">' + esc(d.newsletter.kicker) + '</p><p class="hs-news-t">' + esc(d.newsletter.title) + '</p></div><div><p>' + esc(d.newsletter.text) + '</p><ul class="hs-news-list">' + d.newsletter.items.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' + hsTodo(d.newsletter.todo) + '</div></div>';
+    }
+    return '<div class="hs-sig">' + body + '</div>';
+  }
+  function hsTours() {
+    var c = S.officers && S.officers.chart; if (!c || !c.right) return '';
+    return '<ol class="org-row hs-tours">' + c.right.map(function (p) { return orgBox(p, ''); }).join('') + '</ol>';
+  }
+  function house(h, i) {
+    var all = S.houses, prev = all[(i + all.length - 1) % all.length], next = all[(i + 1) % all.length], id = 'house-' + h.id;
+    return '<section class="band hs" id="' + id + '" aria-labelledby="' + id + '-h"><div class="wrap">' +
+      '<p class="hs-back"><a href="#stations">' + esc(S.housesBack || 'All the firehouses') + '</a></p>' +
+      '<div class="hs-top"><div class="hs-copy"><p class="hs-kicker">' + esc(h.kicker) + '</p><h2 id="' + id + '-h">' + esc(h.name) + '</h2>' +
+        '<p class="hs-addr">' + I('pin') + esc(h.address) + '</p><p class="sta-units hs-units">' + plates(h.units) + '</p>' +
+        '<p class="hs-lead">' + esc(h.lead) + '</p>' +
+        (h.facts ? '<dl class="hs-facts">' + h.facts.map(function (f) { return '<div><dt>' + esc(f[0]) + '</dt><dd>' + esc(f[1]) + '</dd></div>'; }).join('') + '</dl>' : '') + '</div>' +
+        '<figure class="hs-pic"><img src="' + esc(h.photo) + '" alt="' + esc(h.photoAlt) + '"><figcaption>' + esc(h.photoCaption || h.photoAlt) + '</figcaption></figure></div>' +
+      (h.signature ? hsSignature(h.signature) : '') +
+      (h.topics ? '<h3 class="hs-h3">' + esc(h.topicsTitle || 'Inside the house') + '</h3><ul class="hs-topics">' + h.topics.map(function (t) {
+        return '<li class="hs-topic">' + (t.photo ? '<img src="' + esc(t.photo) + '" alt="' + esc(t.alt || '') + '" loading="lazy">' : '') + '<div><h4>' + esc(t.title) + '</h4><p>' + esc(t.text) + '</p>' +
+          (t.link ? '<p><a class="link" href="' + esc(t.link[1]) + '">' + esc(t.link[0]) + '</a></p>' : '') + (t.tours ? hsTours() : '') + hsTodo(t.todo) + '</div></li>'; }).join('') + '</ul>' : '') +
+      (h.interview ? '<div class="hs-interview"><h3 class="hs-h3">' + esc(h.interview.title || 'In their words') + '</h3><p class="hs-int-who">' + esc(h.interview.who) + '</p><ol class="hs-qs">' +
+        h.interview.questions.map(function (q) { return '<li><p class="hs-q">' + esc(q) + '</p><p class="hs-a"><b class="hs-flag">Answer coming</b> From the interview.</p></li>'; }).join('') + '</ol></div>' : '') +
+      (h.timeline ? '<h3 class="hs-h3">' + esc(h.timelineTitle || 'The house through the years') + '</h3><ol class="hs-time">' + h.timeline.map(function (t) { return '<li><b>' + esc(t[0]) + '</b><span>' + esc(t[1]) + '</span></li>'; }).join('') + '</ol>' : '') +
+      (h.photos ? '<h3 class="hs-h3">' + esc(h.photosTitle || 'Photos') + '</h3>' + hsPhotos(h.photos) : '') +
+      (h.collect ? '<div class="hs-collect"><h3 class="hs-h3">' + esc(S.housesCollectTitle || 'Still to come from the crew') + '</h3><ul>' + h.collect.map(function (c) { return '<li>' + esc(c) + '</li>'; }).join('') + '</ul></div>' : '') +
+      (h.credit ? '<p class="profile-credit">' + esc(h.credit) + '</p>' : '') +
+      '<nav class="hs-pn" aria-label="More firehouses"><a href="#house-' + esc(prev.id) + '"><span>Previous firehouse</span><strong>\u2190 ' + esc(prev.short) + '</strong></a><a href="#house-' + esc(next.id) + '"><span>Next firehouse</span><strong>' + esc(next.short) + ' \u2192</strong></a></nav>' +
+      '</div></section>';
+  }
   /* Two cards that lead to the profiles (S.leaders), for the home page. */
   function leaders() {
     var L = S.leaders; if (!L) return '';
@@ -590,6 +653,7 @@
       home: ['hero', 'partnerBanner', 'tasks', 'calls', 'safety', 'lake', 'contact'], join: ['join', 'juniors', 'neighbors'], rigs: ['apparatus', 'stations'],
       people: ['officers', 'roll', 'year', 'history'], events: ['events', 'santa', 'feed'], give: ['support', 'partners', 'gallery']
     };
+    (S.houses || []).forEach(function (h, i) { BAYS['house-' + h.id] = ['house:' + i]; SECT['house:' + i] = function () { return house(h, i); }; });
     app.innerHTML = header() + '<main id="main">' +
       Object.keys(BAYS).map(function (id) { return bay(id, BAYS[id].map(function (k) { return SECT[k] ? SECT[k]() : (S[k] && S[k].profile ? profile(S[k], k) : (S[k] && S[k].facts ? feature(S[k], k) : '')); }).join('')); }).join('') +
       '</main>' + footer() + mobileBar() + membersDialog() + P.dialogs(S);
@@ -609,7 +673,8 @@
     var name = b.getAttribute('data-bay'), changed = name !== state.bay, first = b.querySelector('section');
     state.bay = name;
     app.querySelectorAll('.bay').forEach(function (x) { x.hidden = x !== b; });
-    app.querySelectorAll('.nav a[data-bay]').forEach(function (a) { if (a.getAttribute('data-bay') === name) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    var navName = /^house-/.test(name) ? 'firehouses' : name;
+    app.querySelectorAll('.nav a[data-bay]').forEach(function (a) { if (a.getAttribute('data-bay') === navName) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     if (el === b || el === first || id === 'top') window.scrollTo({ top: 0, behavior: 'instant' });
     else el.scrollIntoView({ behavior: changed || reduced ? 'instant' : 'smooth', block: 'start' });
     if (changed) liftDoor(-1);

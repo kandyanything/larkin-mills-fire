@@ -280,8 +280,12 @@ and `data/site.js`. Code is copied per site, so a fix in one copy does not reach
 - Waiting on the owner: the department's own social links, and copies of the
   photos if they should be stored with the site. Confirm the non-emergency number (from a business
   listing).
+- **Firehouse pages (Jan 1, 2027, design 2 only):** each of the seven houses has its own page behind the
+  Firehouses door (`houses` in `data/site.js`, `house()` in `js/site.js`), with a signature story per house
+  and marked frames for the videos, interviews and photos the crews will supply. HazMat 1 is gone (no longer
+  used); Central Dispatch is at 111 Broadway, moving to 163–177 Pennsylvania Ave.; Ladder 3 is a tiller.
 - Notes and questions for the department: `paterson-fire/README.md`. Checks: `tools/tests/pat_b.py`
-  (design 2, 28 checks) and `tools/tests/pat1_b.py` (design 1, 14 checks), both with the contrast
+  (design 2, 41 checks) and `tools/tests/pat1_b.py` (design 1, 15 checks), both with the contrast
   check (which now skips text hidden from screen readers, such as the big rig codes).
 
 ## 6. What comes next

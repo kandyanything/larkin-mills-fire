@@ -42,6 +42,28 @@ are the owner's, in `images/people/`; On a narrower
 screen the boxes wrap under the chief without the lines. (`officers.line` is kept but not shown while a
 chart is set.)
 
+## Firehouse pages (design 2, version 2)
+
+Each of the seven firehouses has its own page, behind the Firehouses door: its card on the Firehouses
+page opens it (`#house-hq`, `#house-madison`, `#house-hillcrest`, `#house-lakeview`, `#house-northside`,
+`#house-riverside`, `#house-southside`), and Previous / Next walk from house to house. The content is in
+`houses` in `data/site.js`; the builder is `house()` in `js/site.js`. Each page has the house's facts and
+photos from its Paterson Fire History page, then one signature story, following the department's notes:
+
+- Headquarters: a frame for the Chief's video introduction (with a possible outline), the tour commanders,
+  the name, the RAC Unit, the Field-Com, ceremonies.
+- Madison Avenue: a frame for a video of the apparatus repair shop; Engine 1, Ladder 1, EMS and Car 9.
+- Hillcrest: Engine 2's patch, and Engine 2 then and now in five photos from 1984 to 2024.
+- Lakeview: Engine 3 on Route 80 and the highways; no HazMat (the department no longer uses it).
+- Northside: Central Dispatch, at 111 Broadway and moving to 163–177 Pennsylvania Ave., with a
+  progress tracker and the newsletter "The Voice Behind the Response".
+- Riverside: a frame for a video on Ladder 3, the tiller; what a ladder company does.
+- Southside: six frames for Special Operations training videos; USAR, collapse, water rescue.
+
+What the crews still supply is marked on the page: "Video coming", "Photo coming", "Answer coming" under
+interview questions, "To gather" notes, and a "Still to come from the crew" list on each page. Each page
+also carries a Sample tag. Drop in a video or photo by adding it to that house's data.
+
 ## Where the content comes from
 
 Paterson Fire History (patersonfirehistory.com), read December 1, 2026. It is kept by retired
@@ -51,7 +73,7 @@ Department does not own or operate the website"). From it:
 - the seven firehouses in service and what runs from each (each firehouse page lists its current
   occupants), with the headquarters offices;
 - the companies and rigs: the Ferrara pumpers, Ladder 1's Pierce Arrow tower, Rescue 2, Rescue 1,
-  Squad 6 and 6A, HazMat 1, Marine 5, the RAC Unit, Field-Com, Tender 1, the EMS units;
+  Squad 6 and 6A, Marine 5, the RAC Unit, Field-Com, Tender 1, the EMS units;
 - the twelve chiefs of the paid department, 1890 to today;
 - the history from Passaic Engine Company No. 1 (July 4, 1815), the Great Fire of 1902, the
   Quackenbush warehouse (1938), the Alexander Hamilton Hotel (1984) and the rest;
@@ -99,14 +121,15 @@ Wanted from the owner:
 ## To confirm with the department
 
 - Deputy Chief "AJ" Woods: his full first name.
-- Lakeview: the page says 125 Trenton Avenue, other lists 127. The site uses 125.
+- Lakeview: the page says 125 Trenton Avenue, other lists 127. The site uses 125 (the department's call).
 - Riverside: the page says 236 Lafayette Street, the firehouse list 237. The site uses 236. A 2021
   entry mentions plans to rebuild it; is it still in service as listed?
 - Firefighter James Johnson: 1866 in the text, 1869 in the table. The site uses 1866 (the fire
   was July 8, 1866).
 - Firefighter Thomas J. Calamita: May 8, 1978 on the fires page (84 Lyon Street); check the
   Supreme Sacrifice page, which may show 1975. The site uses 1978.
-- Ladder 2 and Ladder 3: which rigs they run now.
+- Ladder 2: which rig it runs now. (Ladder 3 is the tiller.)
+- Central Dispatch: dates and progress for the new center at 163–177 Pennsylvania Ave.
 - The EMS units and the ambulance count (the overview says nine).
 - The memorial service date each year (the site says "every spring").
 

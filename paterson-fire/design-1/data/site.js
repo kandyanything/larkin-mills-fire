@@ -194,13 +194,13 @@ window.SITE = {
     text: "Every neighborhood has one. Find yours.",
     placeholder: "Try Hillcrest or Rescue 2",
     items: [
-      { number: "HQ", units: ["E7", "BN4", "RAC"], photo: PFH + "2023-photo-of-mcbride-fh-with-companies-1_orig.jpg", photoAlt: "Paterson apparatus lined up on the apron at Fire Headquarters, April 2023", name: "Fire Headquarters: Engine 7", address: "300 McBride Ave.", area: "Headquarters, opened 2015" },
-      { number: "1", units: ["E1", "L1", "EMS"], photo: PFH + "published/2025-e1-and-l1-bays-from-rear.jpg", photoAlt: "Engine 1 and Ladder 1 in their bays at Madison Avenue, 2025 (Jostany Acosta photo)", name: "Engine 1 and Ladder 1", address: "850 Madison Ave.", area: "Madison Avenue, Eastside" },
-      { number: "2", units: ["E2", "EMS"], photo: PFH + "2020-july-at-quarters_orig.jpg", photoAlt: "Engine 2 at the Hillcrest firehouse, July 2020 (Vincent Marchese photo)", name: "Engine 2", address: "221 Union Ave.", area: "Hillcrest" },
-      { number: "3", units: ["E3", "HM1", "EMS"], photo: PFH + "2021-april-6-e3-hazmat-1_orig.jpg", photoAlt: "HazMat 1 and Engine 3 at the Lakeview firehouse, April 2021 (Vincent Marchese photo)", name: "Engine 3 and HazMat 1", address: "125 Trenton Ave.", area: "Lakeview" },
-      { number: "4", units: ["E4", "L2", "BN3"], photo: PFH + "2020-november-1st-res-news-e4-l1_orig.jpg", photoAlt: "Engine 4 and Ladder 2 at the Northside firehouse, 2020", name: "Engine 4 and Ladder 2", address: "48 Temple St.", area: "Northside" },
-      { number: "5", units: ["E5", "L3", "BN2"], photo: PFH + "2021-feb_orig.jpg", photoAlt: "The Riverside firehouse on Lafayette Street, February 2021", name: "Engine 5 and Ladder 3", address: "236 Lafayette St.", area: "Riverside" },
-      { number: "6", units: ["SQ6", "R2", "R1", "BN1"], photo: PFH + "2026-may-8-southside-with-rescue-1-hollritt-photo-2_orig.jpg", photoAlt: "Rescue 1 at the Southside firehouse, May 2026 (Todd Hollritt photo)", name: "Squad 6, Rescue 2 and Rescue 1", address: "136 Getty Ave.", area: "Southside" }
+      { number: "HQ", units: ["E7", "BN4", "RAC", "EMS7"], photo: PFH + "2023-photo-of-mcbride-fh-with-companies-1_orig.jpg", photoAlt: "Paterson apparatus lined up on the apron at Fire Headquarters, April 2023", name: "Fire Headquarters: Engine 7", address: "300 McBride Ave.", area: "Headquarters, opened 2015" },
+      { number: "1", units: ["E1", "L1", "EMS1", "CAR9"], photo: PFH + "published/2025-e1-and-l1-bays-from-rear.jpg", photoAlt: "Engine 1 and Ladder 1 in their bays at Madison Avenue, 2025 (Jostany Acosta photo)", name: "Engine 1 and Ladder 1", address: "850 Madison Ave.", area: "Madison Avenue, Eastside" },
+      { number: "2", units: ["E2", "EMS2"], photo: PFH + "2020-july-at-quarters_orig.jpg", photoAlt: "Engine 2 at the Hillcrest firehouse, July 2020 (Vincent Marchese photo)", name: "Engine 2", address: "221 Union Ave.", area: "Hillcrest" },
+      { number: "3", units: ["E3", "EMS3"], photo: PFH + "published/lakeview-fh-2017.jpg?1511103554", photoAlt: "The Lakeview firehouse, 2017", name: "Engine 3", address: "125 Trenton Ave.", area: "Lakeview" },
+      { number: "4", units: ["E4", "L2", "BN3", "EMS4"], photo: PFH + "2020-november-1st-res-news-e4-l1_orig.jpg", photoAlt: "Engine 4 and Ladder 2 at the Northside firehouse, 2020", name: "Engine 4 and Ladder 2", address: "48 Temple St.", area: "Northside" },
+      { number: "5", units: ["E5", "L3", "BN2", "EMS5"], photo: PFH + "2021-feb_orig.jpg", photoAlt: "The Riverside firehouse on Lafayette Street, February 2021", name: "Engine 5 and Ladder 3", address: "236 Lafayette St.", area: "Riverside" },
+      { number: "6", units: ["SQ6", "R2", "R1", "BN1", "EMS6"], photo: PFH + "2026-may-8-southside-with-rescue-1-hollritt-photo-2_orig.jpg", photoAlt: "Rescue 1 at the Southside firehouse, May 2026 (Todd Hollritt photo)", name: "Squad 6, Rescue 2 and Rescue 1", address: "136 Getty Ave.", area: "Southside" }
     ],
     officesTitle: "Headquarters and offices",
     offices: [
@@ -208,7 +208,7 @@ window.SITE = {
       ["Fire Prevention Bureau", "At headquarters: inspections, arson investigations, public education"],
       ["Office of Emergency Management", "At headquarters, with the emergency operations center"],
       ["EMS Headquarters", "850 Madison Ave. (Car 9), with the apparatus repair shop"],
-      ["Communications Division", "Upstairs at the Northside firehouse, 48 Temple St."]
+      ["Central Dispatch", "111 Broadway; moving to a new communications center at 163\u2013177 Pennsylvania Ave."]
     ],
     foot: "Seven firehouses in four battalions, each tour led by a deputy chief tour commander."
   },
@@ -259,7 +259,7 @@ window.SITE = {
       submit: "Send it",
       done: "Demo only: nothing was sent. On a live site this goes straight to the department's recruiters."
     },
-    perks: ["A full-time career", "Fire, rescue, hazmat and EMS work", "A department with 211 years of history"],
+    perks: ["A full-time career", "Fire, rescue and EMS work", "A department with 211 years of history"],
     steps: [
       { title: "Apply for the exam", text: "File for the firefighter entrance exam with the New Jersey Civil Service Commission when it opens." },
       { title: "Tell Paterson you're interested", text: "Send the interest form on this page so the department's recruiters know you." },
@@ -277,7 +277,7 @@ window.SITE = {
       { q: "How do I apply?", a: "Through the New Jersey Civil Service Commission. The form on this page tells the department you're interested, but it does not apply for you." },
       { q: "Where do I find out about the test?", a: "On the Civil Service Commission's site (nj.gov/csc). Test scheduling comes by email, and applicants are responsible for checking the Commission's website." },
       { q: "What does a Paterson firefighter do?", a: "Fights fires, makes rescues and answers medical emergencies in a city of about 150,000 people, from seven firehouses." },
-      { q: "Are there special teams?", a: "Yes: Rescue 2, a full-time heavy rescue company; Squad 6, an engine company trained in technical rescue; Rescue 1, the Urban Search and Rescue truck; HazMat 1; and Marine 5 for the Passaic River." },
+      { q: "Are there special teams?", a: "Yes: Rescue 2, a full-time heavy rescue company; Squad 6, an engine company trained in technical rescue; Rescue 1, the Urban Search and Rescue truck; and Marine 5 for the Passaic River." },
       { q: "Who can answer my questions?", a: "Send a question with the form on this page, and the department's recruiters will answer." }
     ]
   },
@@ -285,11 +285,11 @@ window.SITE = {
   apparatus: {
     title: "The companies",
     text: "Seven engine companies (one of them Squad 6), three ladder companies, two rescue companies and the department's own ambulances.",
-    fleet: "Also in the department: HazMat 1, Squad 6A (the high-water truck), Marine 5 for the Passaic River, the Field-Com mobile command post, the canteen unit and numbered spare engines and ladders.",
+    fleet: "Also in the department: Squad 6A (the high-water truck), Marine 5 for the Passaic River, the Field-Com mobile command post, the canteen unit and numbered spare engines and ladders.",
     rigs: [
       { type: "engine", code: "E", plate: "E1", photo: PFH + "published/2025-e1-ferrara-pumper-at-scene.jpg", name: "Engine companies", tab: "Engines", kind: "Engines 1, 2, 3, 4, 5 and 7, and Squad 6", text: "Ferrara pumpers now lead the fleet: Engine 2 (2019), Engine 3 (2020, with foam), Squad 6 (2022), and Engines 1 and 4 (in service January 2024).", specs: [["Newest", "Engine 1: a 2023 Ferrara heavy-duty side-mount, 1,500 gallons a minute, 500-gallon tank, in service January 11, 2024"], ["Before them", "Five Pierce Arrow XT 1,500-gallon pumpers, December 2015"], ["The first motor engine", "Engine 10's Howe, at 17th Avenue in 1910"]] },
-      { type: "tower", code: "L", plate: "L1", photo: PFH + "2026-october-15-l1-at-clifton-mutual-aid-1_orig.jpg", name: "Ladder companies", tab: "Ladders", kind: "Ladders 1, 2 and 3", text: "Ladder 1 at Madison Avenue, Ladder 2 at Northside and Ladder 3 at Riverside: search, ventilation, forcible entry and the aerials.", specs: [["Ladder 1", "Pierce Arrow XT 100-foot tower ladder, from the factory in December 2017"], ["Lately", "Ladder 1 on mutual aid at a third alarm in Clifton, October 15, 2026"], ["Truck 1 in 1890", "A Babcock truck carrying an 85-foot extension ladder"]] },
-      { type: "rescue", code: "R", plate: "R2", photo: PFH + "published/2026-september-r2-anniversary.jpg?1790079786", name: "Rescue 2", tab: "Rescue", kind: "Heavy rescue, full time since 2006", text: "Rescue 2 opened on September 18, 2006 and turned 20 this September. Blue and black are its colors.", specs: [["Truck", "Ferrara rescue, in service July 17, 2019"], ["Crew", "A captain and five firefighters on every shift"], ["Works with", "Rescue 1, Squad 6 and HazMat 1"]] },
+      { type: "tower", code: "L", plate: "L1", photo: PFH + "2026-october-15-l1-at-clifton-mutual-aid-1_orig.jpg", name: "Ladder companies", tab: "Ladders", kind: "Ladders 1, 2 and 3", text: "Ladder 1 at Madison Avenue, Ladder 2 at Northside and Ladder 3 at Riverside: search, ventilation, forcible entry and the aerials.", specs: [["Ladder 1", "Pierce Arrow XT 100-foot tower ladder, from the factory in December 2017"], ["Ladder 3", "A tiller: a second firefighter steers the back of the truck, so the long aerial can take Paterson's tight corners"], ["Truck 1 in 1890", "A Babcock truck carrying an 85-foot extension ladder"]] },
+      { type: "rescue", code: "R", plate: "R2", photo: PFH + "published/2026-september-r2-anniversary.jpg?1790079786", name: "Rescue 2", tab: "Rescue", kind: "Heavy rescue, full time since 2006", text: "Rescue 2 opened on September 18, 2006 and turned 20 this September. Blue and black are its colors.", specs: [["Truck", "Ferrara rescue, in service July 17, 2019"], ["Crew", "A captain and five firefighters on every shift"], ["Works with", "Rescue 1 and Squad 6"]] },
       { type: "rescue", code: "EMS", plate: "EMS6", photo: PFH + "ems-6-at-southside_orig.jpg", name: "EMS", tab: "EMS", kind: "The department's own ambulances", text: "Nine EMS units run from the firehouses, with EMS Headquarters (Car 9) at Madison Avenue.", specs: [["Units", "Nine"], ["Level", "Basic life support"], ["Started", "The ambulance division, under Chief Harold Kane (1960 to 1984)"]] },
       { type: "tanker", code: "RAC", plate: "RAC", photo: PFH + "2026-october-15-mutual-aid-clifton-fire-rac-unit_orig.jpg", name: "Support units", tab: "Support", kind: "RAC Unit, Field-Com and Tender 1", text: "The RAC Unit handles rehab, accountability and communications at big fires, and fills air cylinders for Passaic County towns.", specs: [["Field-Com", "Mobile command post with a telescoping thermal camera"], ["Tender 1", "Formed in the August 2025 water crisis, with a loaned 3,000-gallon tender"], ["Fire Prevention", "A 2024 Ford F-150 inspection truck, paid for with fire-code penalties"]] }
     ]
@@ -303,7 +303,6 @@ window.SITE = {
       ["Rescue 2", "Full-time heavy rescue since September 18, 2006. In September 2025 Firefighter Ashley Sanchez became the first woman on the rescue unit."],
       ["Rescue 1", "The Urban Search and Rescue truck since 2006, with the Metro USAR Strike Team of North Jersey departments. Paterson's first rescue company began on December 1, 1954."],
       ["Squad 6", "Engine 6, a company since 1867, became Squad 6 in May 2022: an engine company cross-trained in technical rescue. It also runs Squad 6A, the high-water truck."],
-      ["HazMat 1", "In service since February 1, 2020, with Engine 3 at Lakeview. Paterson has been a county hazardous materials responder since 2016."],
       ["Marine 5", "Water rescue on the Passaic River, from headquarters."]
     ],
     cta: { label: "Ask about special operations", topic: "General question" },

@@ -83,8 +83,29 @@ with sync_playwright() as p:
     check('the tour walks from bay to bay', seen == ['home:top', 'home:help', 'firehouses:stations', 'join:join', 'people:chief', 'history:history', 'remember:remember', 'safety:safety', 'safety:partners', 'safety:end'], seen)
     ctx.close()
 
+    HOUSES = ['hq', 'madison', 'hillcrest', 'lakeview', 'northside', 'riverside', 'southside']
+    ctx, pg = page(); go(pg, '#stations')
+    check('every firehouse card opens its own page', pg.evaluate("Array.from(document.querySelectorAll('.sta-go')).map(a => a.getAttribute('href')).join()") == ','.join('#house-' + h for h in HOUSES))
+    pg.click('.sta-go[href="#house-northside"]'); pg.wait_for_timeout(800)
+    check('clicking Northside opens its bay, under the Firehouses door', bay(pg) == 'house-northside' and pg.evaluate("document.querySelector('.bay:not([hidden]) .bay-nav a[aria-current]').textContent.indexOf('Firehouses') !== -1"))
+    t = pg.inner_text('#house-northside')
+    check('Northside: Central Dispatch at 111 Broadway, moving to Pennsylvania Ave.', '111 Broadway' in t and '163\u2013177 Pennsylvania Ave.' in t and 'The Voice Behind the Response' in t)
+    looks = {}
+    for h in HOUSES:
+        go(pg, '#house-' + h); sec = '#house-' + h
+        looks[h] = pg.evaluate("(s => { var e = document.querySelector(s); return [!!e && !e.closest('.bay').hidden, !!e.querySelector('.hs-sig'), !!e.querySelector('.sample-tag'), !!e.querySelector('.hs-pn'), e.querySelectorAll('.hs-time li').length] })(%s)" % json.dumps(sec))
+    check('seven firehouse pages, each with its signature story, a Sample tag and a timeline', all(v[:4] == [True] * 4 and v[4] >= 5 for v in looks.values()), looks)
+    go(pg, '#house-hq'); check('headquarters: the Chief\'s video frame and the four tour commanders', pg.locator('#house-hq .hs-video').count() == 1 and pg.locator('#house-hq .hs-tours .org-box').count() == 4)
+    go(pg, '#house-riverside'); check('Riverside: the tiller', 'tiller' in pg.inner_text('#house-riverside .hs-sig'))
+    go(pg, '#house-southside'); check('Southside: six training video frames', pg.locator('#house-southside .hs-videos .hs-video').count() == 6)
+    go(pg, '#house-hillcrest'); check('Hillcrest: the patch and Engine 2 then and now', pg.locator('#house-hillcrest .hs-patch').count() == 1 and pg.locator('#house-hillcrest .hs-rigs li').count() == 5)
+    pg.click('#house-hillcrest .hs-pn a:last-child'); pg.wait_for_timeout(700); check('next firehouse: Hillcrest leads to Lakeview', bay(pg) == 'house-lakeview')
+    body = pg.evaluate("document.getElementById('app').textContent")
+    check('no HazMat anywhere; Lakeview at 125 Trenton Ave.', 'HazMat' not in body and 'HM1' not in body and '125 Trenton Ave.' in pg.inner_text('#house-lakeview'))
+    ctx.close()
+
     ctx, pg = page(); JS = open(__file__.replace('pat_b.py', 'contrast_js.txt')).read(); bad = []
-    for h in ['', '#stations', '#apparatus', '#chief', '#officers', '#history', '#remember', '#safety', '#join']:
+    for h in ['', '#stations', '#apparatus', '#chief', '#officers', '#history', '#remember', '#safety', '#join'] + ['#house-' + h for h in HOUSES]:
         go(pg, h); bad += pg.evaluate(JS)
     check('every piece of text has readable contrast', not bad, bad[:4])
     pg.goto(URL + '?alert'); pg.wait_for_timeout(1500)
@@ -92,7 +113,7 @@ with sync_playwright() as p:
     ctx.close()
 
     ctx, pg = page(390, 844, device_scale_factor=2, has_touch=True, is_mobile=True); bad = []
-    for h in ['', '#stations', '#apparatus', '#officers', '#history', '#remember', '#safety', '#join', '#contact']:
+    for h in ['', '#stations', '#apparatus', '#officers', '#history', '#remember', '#safety', '#join', '#contact'] + ['#house-' + h for h in HOUSES]:
         go(pg, h)
         if pg.evaluate("document.documentElement.scrollWidth > innerWidth + 1"): bad.append(h)
     check('phone: no sideways scroll anywhere', not bad, bad)
