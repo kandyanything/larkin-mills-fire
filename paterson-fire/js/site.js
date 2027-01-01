@@ -434,9 +434,9 @@
         x.ladder.map(function (s, i) { return '<li style="--i:' + i + '"><b>' + esc(s.year) + '</b><strong>' + esc(s.title) + '</strong>' + (s.text ? '<span>' + esc(s.text) + '</span>' : '') + '</li>'; }).join('') + '</ol>' : '') +
       (x.facts && x.facts.length ? '<dl class="profile-facts">' + x.facts.map(function (f) { return '<div><dt>' + esc(f[0]) + '</dt><dd>' + esc(f[1]) + '</dd></div>'; }).join('') + '</dl>' : '') +
       (x.photos && x.photos.length ? (x.photosTitle ? '<h3 class="profile-sub">' + esc(x.photosTitle) + '</h3>' : '') + '<ul class="profile-photos" data-n="' + x.photos.length + '">' + x.photos.map(function (g) {
-        return '<li><figure><img src="' + esc(g.src) + '" alt="' + esc(g.alt || '') + '" loading="lazy">' + (g.caption ? '<figcaption>' + esc(g.caption) + '</figcaption>' : '') + '</figure></li>'; }).join('') + '</ul>' : '') +
+        return '<li><figure><img src="' + esc(g.src) + '" alt="' + esc(g.alt || '') + '"' + (g.pos ? ' style="object-position:' + esc(g.pos) + '"' : '') + ' loading="lazy">' + (g.caption ? '<figcaption>' + esc(g.caption) + '</figcaption>' : '') + '</figure></li>'; }).join('') + '</ul>' : '') +
       (x.galleries || []).map(function (gal) { return '<h3 class="profile-sub">' + esc(gal.title) + '</h3><ul class="profile-photos" data-n="' + gal.photos.length + '">' + gal.photos.map(function (g) {
-        return '<li><figure><img src="' + esc(g.src) + '" alt="' + esc(g.alt || g.caption || '') + '" loading="lazy">' + (g.caption ? '<figcaption>' + esc(g.caption) + '</figcaption>' : '') + '</figure></li>'; }).join('') + '</ul>'; }).join('') +
+        return '<li><figure><img src="' + esc(g.src) + '" alt="' + esc(g.alt || g.caption || '') + '"' + (g.pos ? ' style="object-position:' + esc(g.pos) + '"' : '') + ' loading="lazy">' + (g.caption ? '<figcaption>' + esc(g.caption) + '</figcaption>' : '') + '</figure></li>'; }).join('') + '</ul>'; }).join('') +
       (x.credit ? '<p class="profile-credit">' + esc(x.credit) + '</p>' : '') + '</div></section>';
   }
   /* ---------- a firehouse's own page (S.houses) ----------

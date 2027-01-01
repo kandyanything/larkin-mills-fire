@@ -353,7 +353,7 @@ window.SITE = {
       { title: "Sworn in at headquarters, November 29, 2023", photos: [
         { src: PFH + "oath-of-office_orig.jpg", caption: "Taking the oath with his family" },
         { src: PFH + "mayor-presentuing-chief-shield_orig.jpg", caption: "Mayor Sayegh presents the Chief Engineer's helmet shield" },
-        { src: PFH + "acceptance-speech_orig.jpg", caption: "The acceptance speech" },
+        { src: PFH + "acceptance-speech_orig.jpg", pos: "50% 0%", caption: "The acceptance speech" },
         { src: PFH + "honor-guard-at-alicea-ceremony-2_orig.jpg", caption: "The Honor Guard, led by retired Captain Scott Parkin" },
         { src: PFH + "chief-alicea-and-ffs_orig.jpg", caption: "With the firefighters of Tour 1 at Northside, his last command as a captain" },
         { src: PFH + "crowd-ay-ceremony_orig.jpg", caption: "An overflow crowd" }
