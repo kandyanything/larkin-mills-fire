@@ -102,6 +102,8 @@ latest published count.
 
 ## Photos
 
+The Chief's portrait is stored with the site (`images/people/chief-alicea.jpg`): his 2024 official photo from the owner, lightly retouched (face slimmed slightly) at the owner's request.
+
 The rendering of headquarters at the top and the department's patch (`images/brand/emblem.png`, from
 the owner's photo, cut out of its background and enlarged; the site icons are made from it) are the
 only pictures stored with the site. The other 42

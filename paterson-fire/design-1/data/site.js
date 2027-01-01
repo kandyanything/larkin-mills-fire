@@ -334,7 +334,7 @@ window.SITE = {
     name: "Alejandro \u201cAlex\u201d Alicea",
     title: "Paterson's 12th Chief, sworn in November 29, 2023",
     lead: "Born and educated in Paterson, he joined the department as a civilian EMT in 1995 and rose through every rank to lead it: the first Hispanic Chief in the history of the paid Paterson Fire Department.",
-    portrait: PFH + "alicea-alejandro-2024-oficial-photo_orig.jpg",
+    portrait: "images/people/chief-alicea.jpg",
     portraitAlt: "Chief Alejandro Alicea, official photo, 2024",
     badges: ["First Hispanic Chief", "Born and educated in Paterson", "Military veteran", "With the department since 1995"],
     note: "The Paterson Firefighters Association calls him \u201ca charismatic leader\u201d: humble and quick with a laugh day to day, focused and determined when the work has to get done.",
@@ -413,7 +413,7 @@ window.SITE = {
     text: "Chief Alicea, the deputy chiefs who run each part of the department, and the four who command the tours.",
     portraits: "initials",
     chart: {
-      chief: { rank: "Chief", name: "Alejandro Alicea", photo: PFH + "alicea-alejandro-2024-oficial-photo_orig.jpg", href: "#chief" },
+      chief: { rank: "Chief", name: "Alejandro Alicea", photo: "images/people/chief-alicea.jpg", href: "#chief" },
       left: [
         { rank: "Deputy Chief", name: "Jason Macones", role: "Executive Officer", photo: "images/people/jason-macones.jpg" },
         { rank: "Deputy Chief", name: "Jose Molina", role: "Communications", photo: "images/people/jose-molina.jpg" },
