@@ -1331,3 +1331,8 @@ dialog.dlg-report { width: min(96vw, 780px); }
   .hs-time li { grid-template-columns: minmax(0, 1fr); gap: 2px; }
   .hs-pn strong { font-size: 1.35rem; }
 }
+
+/* Portrait galleries (a gallery with portrait: true): headshots shown tall and small, so old
+   ball-book scans are not blown up past their size and faces are not cropped. */
+.profile-photos.profile-photos--portrait { grid-template-columns: repeat(auto-fill, minmax(160px, 230px)); gap: 16px; }
+.profile-photos--portrait img { aspect-ratio: 4 / 5; object-position: 50% 18%; }

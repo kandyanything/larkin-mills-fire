@@ -690,7 +690,7 @@ window.SITE = {
         { src: PFH + "chief-alicea-and-ffs_orig.jpg", caption: "With the firefighters of Tour 1 at Northside, his last command as a captain" },
         { src: PFH + "crowd-ay-ceremony_orig.jpg", caption: "An overflow crowd" }
       ] },
-      { title: "Through the ranks", photos: [
+      { title: "Through the ranks", portrait: true, photos: [
         { src: PFH + "published/2005-bb-as-ff.jpg?1700928875", caption: "Firefighter, Tour 2: the 2005 ball book" },
         { src: PFH + "alicea-lopez-alejandro-or-alex_orig.jpg", caption: "Captain of Engine 3: the 2011 ball book" }
       ] }
